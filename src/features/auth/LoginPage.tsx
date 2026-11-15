@@ -61,7 +61,7 @@ export default function LoginPage() {
         <div className="auth-page">
             <main className="auth-card">
                 <div className="auth-brand">
-                    <div className="brand-mark" aria-hidden="true">M</div>
+                    <div className="brand-mark" dir="ltr" aria-hidden="true">PCE</div>
                     <div>
                         <div className="auth-brand-name">{PANEL_NAME}</div>
                         <div className="auth-brand-sub">{t(IS_BACKOFFICE ? 'ops.customers' : 'login.brandSub')}</div>

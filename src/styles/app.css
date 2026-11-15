@@ -192,7 +192,7 @@ a { color: inherit; }
 .sidebar-brand h1 {
     font-size: 15px;
     font-weight: 650;
-    letter-spacing: -0.1em;
+    letter-spacing: normal;
 }
 .sidebar-brand .sub {
     font-size: 11px;
@@ -328,7 +328,7 @@ a { color: inherit; }
 .topbar-title h1 {
     font-size: 16px;
     font-weight: 650;
-    letter-spacing: -0.1em;
+    letter-spacing: normal;
 }
 .topbar-title .sub {
     font-size: 12px;

@@ -14,7 +14,7 @@ export function Sidebar({ activeHref }: { activeHref: string }) {
     return (
         <aside className="sidebar">
             <div className="sidebar-brand">
-                <div className="brand-mark" aria-hidden="true">M</div>
+                <div className="brand-mark" dir="ltr" aria-hidden="true">PCE</div>
                 <div>
                     <h1>{PANEL_NAME}</h1>
                     <div className="sub">{t(IS_BACKOFFICE ? 'ops.customers' : 'shell.brandSub')}</div>

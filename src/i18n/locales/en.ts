@@ -313,7 +313,7 @@ const locale: LocaleDef = {
         'page.providerEdit.sub': 'Provider settings',
 
         // ---- Dashboard ----
-        'dashboard.docTitle': 'MarketBot Dashboard',
+        'dashboard.docTitle': 'PCE Dashboard',
         'dashboard.stat.providers': 'Providers online',
         'dashboard.stat.symbols': 'Active symbols',
         'dashboard.stat.opportunities': 'Opportunities',
@@ -366,10 +366,10 @@ const locale: LocaleDef = {
         'dashboard.arbitrage.loading': 'Checking for opportunities…',
         'dashboard.arbitrage.empty': 'No arbitrage opportunities right now',
         'dashboard.arbitrage.maxAmount': 'Max amount',
-        'dashboard.footer': 'MarketBot Dashboard · polling /backoffice/v1',
+        'dashboard.footer': 'PCE Dashboard · polling /backoffice/v1',
 
         // ---- Balances ----
-        'balances.docTitle': 'MarketBot · Balances',
+        'balances.docTitle': 'PCE · Balances',
         'balances.stat.total': 'Total balance (IRT)',
         'balances.stat.reporting': 'Providers reporting',
         'balances.panel.title': 'Balances',
@@ -380,29 +380,29 @@ const locale: LocaleDef = {
         'balances.noNonZero': 'No non-zero balances',
         'balances.free': '({free} free{locked})',
         'balances.locked': ' + {locked} locked',
-        'balances.footer': 'MarketBot · Balances · polling /backoffice/v1',
+        'balances.footer': 'PCE · Balances · polling /backoffice/v1',
 
         // ---- Incidents ----
-        'incidents.docTitle': 'MarketBot · Provider Incidents',
+        'incidents.docTitle': 'PCE · Provider Incidents',
         'incidents.panel.title': 'Provider Incidents',
         'incidents.panel.hint': 'Circuit breaker transitions across all providers',
         'incidents.loading': 'Loading incident history…',
         'incidents.empty': 'No provider incidents recorded',
         'incidents.col.transition': 'Transition',
         'incidents.col.reason': 'Reason',
-        'incidents.footer': 'MarketBot · Provider Incidents · polling /backoffice/v1',
+        'incidents.footer': 'PCE · Provider Incidents · polling /backoffice/v1',
 
         // ---- Recent orders ----
-        'orders.docTitle': 'MarketBot · Recent Orders',
+        'orders.docTitle': 'PCE · Recent Orders',
         'orders.panel.title': 'Recent Orders',
         'orders.panel.hint': 'Most recent 50 arbitrage executions',
         'orders.loading': 'Loading orders…',
         'orders.empty': 'No orders sent to providers yet',
         'orders.col.expectedProfit': 'Expected profit',
-        'orders.footer': 'MarketBot · Recent Orders · polling /backoffice/v1',
+        'orders.footer': 'PCE · Recent Orders · polling /backoffice/v1',
 
         // ---- Reconciliation ----
-        'recon.docTitle': 'MarketBot · Reconciliation',
+        'recon.docTitle': 'PCE · Reconciliation',
         'recon.stat.accounts': 'Accounts tracked',
         'recon.stat.mismatches': 'Mismatches',
         'recon.stat.noData': 'No live data',
@@ -414,16 +414,16 @@ const locale: LocaleDef = {
         'recon.col.diff': 'Diff',
         'recon.col.liveUpdated': 'Live updated',
         'recon.loading': 'Loading reconciliation…',
-        'recon.empty': 'No ledger accounts yet — run "marketbot seed ledger-balances" to post an opening snapshot',
+        'recon.empty': 'No ledger accounts yet — post an opening ledger snapshot',
         'recon.status.mismatch': 'Mismatch',
         'recon.status.noLiveData': 'No live data',
         'recon.status.awaitingRefresh': 'Awaiting refresh',
         'recon.status.awaitingRefreshHint': 'The ledger has moved since this exchange balance was last fetched, so the two are from different moments. Not drift — it clears on the next balance refresh.',
         'recon.status.ok': 'OK',
-        'recon.footer': 'MarketBot · Reconciliation · polling /backoffice/v1',
+        'recon.footer': 'PCE · Reconciliation · polling /backoffice/v1',
 
         // ---- Daily profit ----
-        'profit.docTitle': 'MarketBot · Daily Profit',
+        'profit.docTitle': 'PCE · Daily Profit',
         'profit.stat.roundTrip': 'Round-trip profit',
         'profit.stat.unmatched': 'Unmatched legs (not profit)',
         'profit.stat.net': 'Verified net (both axes)',
@@ -493,10 +493,10 @@ const locale: LocaleDef = {
         'profit.predicted.col.realTrades': 'Real trades',
         'profit.predicted.col.simProfit': 'Simulated profit (IRT)',
         'profit.predicted.col.simTrades': 'Simulated trades',
-        'profit.footer': 'MarketBot · Daily Profit · polling /backoffice/v1',
+        'profit.footer': 'PCE · Daily Profit · polling /backoffice/v1',
 
         // ---- Order audit ----
-        'audit.docTitle': 'MarketBot · Order Audit',
+        'audit.docTitle': 'PCE · Order Audit',
         'audit.scope.title': 'Audit scope',
         'audit.scope.hint': 'Each trade costs two live order lookups — run it when you need it, it does not poll',
         'audit.scope.limit': 'Trades to audit',
@@ -563,10 +563,10 @@ const locale: LocaleDef = {
         'audit.field.executed_amount': 'executed',
         'audit.field.avg_fill_price': 'avg fill price',
         'audit.field.quote_total': 'quote total',
-        'audit.footer': 'MarketBot · Order Audit · prices in IRT (Toman), amounts in USDT',
+        'audit.footer': 'PCE · Order Audit · prices in IRT (Toman), amounts in USDT',
 
         // ---- Request logs ----
-        'logs.docTitle': 'MarketBot · Provider Request Logs',
+        'logs.docTitle': 'PCE · Provider Request Logs',
         'logs.stat.total': 'Total logged',
         'logs.stat.page': 'This page',
         'logs.stat.success': 'Succeeded (page)',
@@ -597,14 +597,14 @@ const locale: LocaleDef = {
         'logs.meta.id': 'id: {value}',
         'logs.result.ok': 'OK',
         'logs.result.failed': 'FAILED',
-        'logs.footer': 'MarketBot · Provider Request Logs · polling /backoffice/v1',
+        'logs.footer': 'PCE · Provider Request Logs · polling /backoffice/v1',
 
         // ---- Providers ----
-        'providers.docTitle': 'MarketBot · Providers',
+        'providers.docTitle': 'PCE · Providers',
         'providers.panel.title': 'Providers',
         'providers.panel.hint': 'Activation and credentials the trading bot reads from the database',
         'providers.loading': 'Loading providers…',
-        'providers.empty': 'No providers yet — add one below, or run <code>marketbot seed providers</code>.',
+        'providers.empty': 'No providers yet — add one below, or seed the provider list.',
         'providers.add.title': 'Add a provider',
         'providers.add.hint': 'Only venues the bot has an implementation for',
         'providers.add.venue': 'Venue',
@@ -666,11 +666,11 @@ const locale: LocaleDef = {
         'providers.state.unknownCodeHint': 'No provider package in the bot — it is skipped at registration',
         'providers.state.needsHost': 'needs a host',
         'providers.state.needsHostHint': 'A required host is missing',
-        'providers.footer': 'MarketBot · Providers · credentials are encrypted at rest and only the bot decrypts them',
+        'providers.footer': 'PCE · Providers · credentials are encrypted at rest and only the bot decrypts them',
 
         // ---- Provider editor ----
-        'providerEdit.docTitle': 'MarketBot · Provider',
-        'providerEdit.docTitleNamed': 'MarketBot · {name}',
+        'providerEdit.docTitle': 'PCE · Provider',
+        'providerEdit.docTitleNamed': 'PCE · {name}',
         'providerEdit.loading': 'Loading provider…',
         'providerEdit.heading': 'Provider',
         'providerEdit.subtitle': 'Provider settings · {code}',
@@ -742,10 +742,10 @@ const locale: LocaleDef = {
         'providerEdit.reload.plain': '{prefix}.',
         'providerEdit.reload.ok': '{prefix}, and the bot reloaded its providers.',
         'providerEdit.reload.failed': '{prefix}, but the bot did not reload: {error}. It takes effect when the bot next starts.',
-        'providerEdit.footer': 'MarketBot · Provider settings · a saved key never leaves the database except into the bot',
+        'providerEdit.footer': 'PCE · Provider settings · a saved key never leaves the database except into the bot',
 
         // ---- Opportunity projections ----
-        'opps.docTitle': 'MarketBot · Opportunity Projections',
+        'opps.docTitle': 'PCE · Opportunity Projections',
         'opps.summary.title': 'Summary',
         'opps.summary.hint': 'Across everything matching the filters below, not just this page',
         'opps.summary.loading': 'Loading summary…',
@@ -940,14 +940,14 @@ const locale: LocaleDef = {
         'opps.summary.executedValue': '{executed} of {count}',
         'opps.summary.projectedVolume': 'Projected volume',
         'opps.summary.howToRead': 'How to read these numbers',
-        'opps.footer': 'MarketBot · Opportunity Projections · polling /backoffice/v1',
+        'opps.footer': 'PCE · Opportunity Projections · polling /backoffice/v1',
 
         // ---- Missed opportunities ----
-        'missed.docTitle': 'MarketBot · Missed Opportunities',
+        'missed.docTitle': 'PCE · Missed Opportunities',
         'missed.loading': 'Loading missed opportunities…',
         'missed.empty': 'Nothing missed for these filters',
         'missed.loadError': 'Unable to load missed opportunities: {error}',
-        'missed.footer': 'MarketBot · Missed Opportunities · polling /backoffice/v1',
+        'missed.footer': 'PCE · Missed Opportunities · polling /backoffice/v1',
         'missed.filters.title': 'Filters',
         'missed.filters.hint': 'Every panel below follows these filters',
         'missed.filter.pair': 'Pair',
@@ -1044,7 +1044,7 @@ const locale: LocaleDef = {
         'missed.leg.unknownHint': 'No cached balance for this venue, or its credit is unlimited, so this leg was not balance-checked',
 
         // ---- Manual trade ----
-        'manual.docTitle': 'MarketBot · Manual Trade',
+        'manual.docTitle': 'PCE · Manual Trade',
         'manual.order.title': 'Order',
         'manual.side': 'Side',
         'manual.side.buy': 'Buy',
@@ -1178,14 +1178,14 @@ const locale: LocaleDef = {
         'manual.badge.simulation': 'simulation',
         'manual.badge.live': 'live orders',
         'manual.badge.offline': 'bot offline',
-        'manual.notice.unavailable': 'The running bot has no manual order desk. Deploy a marketbot build with manual orders to use this page.',
+        'manual.notice.unavailable': 'The running bot has no manual order desk. Deploy a PCE build with manual orders to use this page.',
         'manual.notice.disabled': 'Placing is disabled on the bot. Previews work; set MANUAL_ORDERS_ENABLED=true on the bot to place orders.',
         'manual.notice.simulation': 'SIMULATE_ORDERS is on: orders are routed and recorded, but nothing reaches an exchange.',
         'manual.configFailed': 'Failed to load the bot config',
-        'manual.footer': "MarketBot · Manual Trade · prices in IRT (Toman), volumes in the pair's base asset",
+        'manual.footer': "PCE · Manual Trade · prices in IRT (Toman), volumes in the pair's base asset",
 
         // ---- Statistics ----
-        'stats.docTitle': 'MarketBot · Statistics',
+        'stats.docTitle': 'PCE · Statistics',
         'stats.toolbar.filters': 'Chart filters',
         'stats.toolbar.pair': 'Pair',
         'stats.toolbar.tradingPair': 'Trading pair',
@@ -1339,14 +1339,14 @@ const locale: LocaleDef = {
         'stats.threshold.tableEmpty': 'No opportunities to sweep in this range.',
         'stats.limitsUnavailable': 'Fees and order minimums are unavailable, so prices are shown as raw quotes and opportunities cannot be checked against venue minimums.',
         'stats.loadFailed': 'Unable to load statistics.',
-        'stats.footer': 'MarketBot · statistics',
+        'stats.footer': 'PCE · statistics',
 
         // ---- Charts (shared) ----
         'charts.tableEmpty': 'No data in this range.',
         'charts.tableTruncated': 'Showing the first {limit} of {total} rows.',
 
         // ---- Market ----
-        'market.docTitle': 'MarketBot · Market',
+        'market.docTitle': 'PCE · Market',
         'market.pair': 'Pair',
         'market.last': 'Last trade',
         'market.price.hint': "Midpoint of the best bid and best ask across every provider's order book and users' orders - it moves whenever a book does, not only when a trade happens",
@@ -1392,8 +1392,8 @@ const locale: LocaleDef = {
         'market.reconnecting': 'Reconnecting…',
         'market.kafkaDown': 'Exchange offline',
         'market.notice.kafka': 'The exchange is unreachable ({error}). Orders cannot be placed until the dashboard reaches Kafka.',
-        'market.notice.noBook': 'No book for {pair} yet. Is marketbot-engine running with EXCHANGE_ENABLED=true, and is the bot publishing prices?',
-        'market.notice.noUsers': 'There are no demo users yet: marketbot-engine creates them the first time it starts with the exchange enabled.',
+        'market.notice.noBook': 'No book for {pair} yet. Is the trading engine running with EXCHANGE_ENABLED=true, and is the bot publishing prices?',
+        'market.notice.noUsers': 'There are no demo users yet: the trading engine creates them the first time it starts with the exchange enabled.',
         'market.book.title': 'Order book',
         'market.book.price': 'Price ({quote})',
         'market.book.amount': 'Amount ({base})',
@@ -1537,7 +1537,7 @@ const locale: LocaleDef = {
         'market.footer': 'Prices are in Toman and fee-inclusive. Venue levels are the consolidated book of every exchange; users\' orders rest on this exchange. In demo mode a fill against venue liquidity is recorded here only; in live mode the bot first places it as a real order on that venue.',
 
         // ---- Sign-in ----
-        'login.docTitle': 'Sign in · MarketBot',
+        'login.docTitle': 'Sign in · PCE',
         'login.brandSub': 'Backoffice',
         'login.title': 'Sign in',
         'login.subtitle': 'Use your admin account to continue.',
@@ -1557,7 +1557,7 @@ const locale: LocaleDef = {
         'login.error.unreachable': 'Cannot reach the server. Check your connection and try again.',
 
         // ---- Admins ----
-        'admins.docTitle': 'Admins · MarketBot',
+        'admins.docTitle': 'Admins · PCE',
         'admins.panel.title': 'Admins',
         'admins.panel.hint': 'Every admin has full access, including adding and removing admins',
         'admins.col.username': 'Admin',
@@ -1599,13 +1599,13 @@ const locale: LocaleDef = {
         'admins.error.mismatch': 'The two passwords do not match.',
         'admins.error.current': 'Enter your current password.',
         'admins.empty': 'No admins yet.',
-        'admins.footer': 'MarketBot · Admins · passwords are stored hashed and never shown again',
+        'admins.footer': 'PCE · Admins · passwords are stored hashed and never shown again',
 
         // ---- Withdrawals ----
         "nav.withdrawals": "Withdrawals",
         "withdrawals.title": "Withdrawals",
         "withdrawals.subtitle": "Review withdrawal requests and manage payouts",
-        "withdrawals.docTitle": "Withdrawals · MarketBot",
+        "withdrawals.docTitle": "Withdrawals · PCE",
         "withdrawals.hint": "Pending requests are shown first. Refresh to load changes.",
         "withdrawals.created": "Requested at / ID",
         "withdrawals.user": "User / exchange account",
@@ -1631,7 +1631,7 @@ const locale: LocaleDef = {
         "withdrawals.explain.edit": "Only pending requests can be edited. Changing the amount adjusts the funds reserved in the wallet.",
         "withdrawals.explain.approve": "Move this request to processing. Funds stay reserved. This does not send a bank or crypto payment.",
         "withdrawals.explain.reject": "Reject this request and release its reserved funds to the user’s available balance.",
-        "withdrawals.explain.paid": "Record a payout already completed outside MarketBot. The reserved amount will be debited. Verify the destination and payment reference before confirming.",
+        "withdrawals.explain.paid": "Record a payout already completed outside PCE. The reserved amount will be debited. Verify the destination and payment reference before confirming.",
         "withdrawals.status.pending": "Pending",
         "withdrawals.status.processing": "Processing",
         "withdrawals.status.paid": "Paid",

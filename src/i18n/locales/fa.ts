@@ -334,7 +334,7 @@ const locale: LocaleDef = {
         'page.providerEdit.sub': 'تنظیمات صرافی',
 
         // ---- نمای کلی ----
-        'dashboard.docTitle': 'داشبورد MarketBot',
+        'dashboard.docTitle': 'داشبورد PCE',
         'dashboard.stat.providers': 'صرافی‌های آنلاین',
         'dashboard.stat.symbols': 'نمادهای فعال',
         'dashboard.stat.opportunities': 'فرصت‌ها',
@@ -387,10 +387,10 @@ const locale: LocaleDef = {
         'dashboard.arbitrage.loading': 'در حال بررسی فرصت‌ها…',
         'dashboard.arbitrage.empty': 'در حال حاضر هیچ فرصت آربیتراژی نیست',
         'dashboard.arbitrage.maxAmount': 'بیشترین مقدار',
-        'dashboard.footer': 'داشبورد MarketBot · دریافت از \u2066/backoffice/v1\u2069',
+        'dashboard.footer': 'داشبورد PCE · دریافت از \u2066/backoffice/v1\u2069',
 
         // ---- موجودی‌ها ----
-        'balances.docTitle': 'MarketBot · موجودی‌ها',
+        'balances.docTitle': 'PCE · موجودی‌ها',
         'balances.stat.total': 'موجودی کل (تومان)',
         'balances.stat.reporting': 'صرافی‌های گزارش‌دهنده',
         'balances.panel.title': 'موجودی‌ها',
@@ -401,29 +401,29 @@ const locale: LocaleDef = {
         'balances.noNonZero': 'موجودی غیرصفری وجود ندارد',
         'balances.free': '({free} آزاد{locked})',
         'balances.locked': ' + {locked} مسدود',
-        'balances.footer': 'MarketBot · موجودی‌ها · دریافت از \u2066/backoffice/v1\u2069',
+        'balances.footer': 'PCE · موجودی‌ها · دریافت از \u2066/backoffice/v1\u2069',
 
         // ---- رویدادها ----
-        'incidents.docTitle': 'MarketBot · رویدادهای صرافی‌ها',
+        'incidents.docTitle': 'PCE · رویدادهای صرافی‌ها',
         'incidents.panel.title': 'رویدادهای صرافی‌ها',
         'incidents.panel.hint': 'تغییر وضعیت مدار حفاظتی در همه صرافی‌ها',
         'incidents.loading': 'در حال بارگذاری تاریخچه رویدادها…',
         'incidents.empty': 'هیچ رویدادی برای صرافی‌ها ثبت نشده است',
         'incidents.col.transition': 'تغییر وضعیت',
         'incidents.col.reason': 'دلیل',
-        'incidents.footer': 'MarketBot · رویدادهای صرافی‌ها · دریافت از \u2066/backoffice/v1\u2069',
+        'incidents.footer': 'PCE · رویدادهای صرافی‌ها · دریافت از \u2066/backoffice/v1\u2069',
 
         // ---- سفارش‌های اخیر ----
-        'orders.docTitle': 'MarketBot · سفارش‌های اخیر',
+        'orders.docTitle': 'PCE · سفارش‌های اخیر',
         'orders.panel.title': 'سفارش‌های اخیر',
         'orders.panel.hint': '۵۰ اجرای آربیتراژ اخیر',
         'orders.loading': 'در حال بارگذاری سفارش‌ها…',
         'orders.empty': 'هنوز هیچ سفارشی به صرافی‌ها ارسال نشده است',
         'orders.col.expectedProfit': 'سود مورد انتظار',
-        'orders.footer': 'MarketBot · سفارش‌های اخیر · دریافت از \u2066/backoffice/v1\u2069',
+        'orders.footer': 'PCE · سفارش‌های اخیر · دریافت از \u2066/backoffice/v1\u2069',
 
         // ---- مغایرت‌گیری ----
-        'recon.docTitle': 'MarketBot · مغایرت‌گیری',
+        'recon.docTitle': 'PCE · مغایرت‌گیری',
         'recon.stat.accounts': 'حساب‌های پایش‌شده',
         'recon.stat.mismatches': 'مغایرت‌ها',
         'recon.stat.noData': 'بدون داده زنده',
@@ -435,16 +435,16 @@ const locale: LocaleDef = {
         'recon.col.diff': 'اختلاف',
         'recon.col.liveUpdated': 'آخرین به‌روزرسانی زنده',
         'recon.loading': 'در حال بارگذاری مغایرت‌گیری…',
-        'recon.empty': 'هنوز هیچ حساب دفتر کلی وجود ندارد — برای ثبت یک عکس افتتاحیه دستور «marketbot seed ledger-balances» را اجرا کنید',
+        'recon.empty': 'هنوز هیچ حساب دفتر کلی وجود ندارد — یک موجودی افتتاحیه ثبت کنید',
         'recon.status.mismatch': 'مغایرت',
         'recon.status.noLiveData': 'بدون داده زنده',
         'recon.status.awaitingRefresh': 'در انتظار به‌روزرسانی',
         'recon.status.awaitingRefreshHint': 'از آخرین باری که موجودی این صرافی خوانده شده، دفتر کل تغییر کرده است؛ پس این دو مربوط به دو لحظه متفاوت‌اند. این انحراف نیست — با به‌روزرسانی بعدی موجودی برطرف می‌شود.',
         'recon.status.ok': 'سالم',
-        'recon.footer': 'MarketBot · مغایرت‌گیری · دریافت از \u2066/backoffice/v1\u2069',
+        'recon.footer': 'PCE · مغایرت‌گیری · دریافت از \u2066/backoffice/v1\u2069',
 
         // ---- سود روزانه ----
-        'profit.docTitle': 'MarketBot · سود روزانه',
+        'profit.docTitle': 'PCE · سود روزانه',
         'profit.stat.roundTrip': 'سود رفت‌وبرگشت کامل',
         'profit.stat.unmatched': 'پاهای بدون جفت (سود نیستند)',
         'profit.stat.net': 'خالص تأییدشده (هر دو محور)',
@@ -514,10 +514,10 @@ const locale: LocaleDef = {
         'profit.predicted.col.realTrades': 'معامله‌های واقعی',
         'profit.predicted.col.simProfit': 'سود شبیه‌سازی‌شده (تومان)',
         'profit.predicted.col.simTrades': 'معامله‌های شبیه‌سازی‌شده',
-        'profit.footer': 'MarketBot · سود روزانه · دریافت از \u2066/backoffice/v1\u2069',
+        'profit.footer': 'PCE · سود روزانه · دریافت از \u2066/backoffice/v1\u2069',
 
         // ---- بازبینی سفارش‌ها ----
-        'audit.docTitle': 'MarketBot · بازبینی سفارش‌ها',
+        'audit.docTitle': 'PCE · بازبینی سفارش‌ها',
         'audit.scope.title': 'دامنه بازبینی',
         'audit.scope.hint': 'هر معامله دو استعلام زنده سفارش هزینه دارد — هر وقت لازم داشتید اجرایش کنید، خودکار تکرار نمی‌شود',
         'audit.scope.limit': 'تعداد معامله‌ها برای بازبینی',
@@ -584,10 +584,10 @@ const locale: LocaleDef = {
         'audit.field.executed_amount': 'اجراشده',
         'audit.field.avg_fill_price': 'میانگین قیمت اجرا',
         'audit.field.quote_total': 'مجموع تومانی',
-        'audit.footer': 'MarketBot · بازبینی سفارش‌ها · قیمت‌ها به تومان، مقادیر به USDT',
+        'audit.footer': 'PCE · بازبینی سفارش‌ها · قیمت‌ها به تومان، مقادیر به USDT',
 
         // ---- گزارش درخواست‌ها ----
-        'logs.docTitle': 'MarketBot · گزارش درخواست‌های صرافی',
+        'logs.docTitle': 'PCE · گزارش درخواست‌های صرافی',
         'logs.stat.total': 'کل ثبت‌شده',
         'logs.stat.page': 'این صفحه',
         'logs.stat.success': 'موفق (این صفحه)',
@@ -618,14 +618,14 @@ const locale: LocaleDef = {
         'logs.meta.id': 'شناسه: {value}',
         'logs.result.ok': 'موفق',
         'logs.result.failed': 'ناموفق',
-        'logs.footer': 'MarketBot · گزارش درخواست‌های صرافی · دریافت از \u2066/backoffice/v1\u2069',
+        'logs.footer': 'PCE · گزارش درخواست‌های صرافی · دریافت از \u2066/backoffice/v1\u2069',
 
         // ---- صرافی‌ها ----
-        'providers.docTitle': 'MarketBot · صرافی‌ها',
+        'providers.docTitle': 'PCE · صرافی‌ها',
         'providers.panel.title': 'صرافی‌ها',
         'providers.panel.hint': 'فعال‌سازی و کلیدهایی که ربات معامله‌گر از پایگاه داده می‌خواند',
         'providers.loading': 'در حال بارگذاری صرافی‌ها…',
-        'providers.empty': 'هنوز هیچ صرافی‌ای نیست — یکی را از پایین اضافه کنید، یا <code>marketbot seed providers</code> را اجرا کنید.',
+        'providers.empty': 'هنوز هیچ صرافی‌ای نیست — یکی را از پایین اضافه کنید، یا فهرست صرافی‌ها را مقداردهی کنید.',
         'providers.add.title': 'افزودن صرافی',
         'providers.add.hint': 'تنها صرافی‌هایی که ربات برایشان پیاده‌سازی دارد',
         'providers.add.venue': 'صرافی',
@@ -687,11 +687,11 @@ const locale: LocaleDef = {
         'providers.state.unknownCodeHint': 'بسته‌ای برای این صرافی در ربات نیست — هنگام ثبت رد می‌شود',
         'providers.state.needsHost': 'میزبان لازم دارد',
         'providers.state.needsHostHint': 'یکی از میزبان‌های ضروری تنظیم نشده است',
-        'providers.footer': 'MarketBot · صرافی‌ها · کلیدها رمزگذاری‌شده ذخیره می‌شوند و تنها ربات آن‌ها را رمزگشایی می‌کند',
+        'providers.footer': 'PCE · صرافی‌ها · کلیدها رمزگذاری‌شده ذخیره می‌شوند و تنها ربات آن‌ها را رمزگشایی می‌کند',
 
         // ---- ویرایش صرافی ----
-        'providerEdit.docTitle': 'MarketBot · صرافی',
-        'providerEdit.docTitleNamed': 'MarketBot · {name}',
+        'providerEdit.docTitle': 'PCE · صرافی',
+        'providerEdit.docTitleNamed': 'PCE · {name}',
         'providerEdit.loading': 'در حال بارگذاری صرافی…',
         'providerEdit.heading': 'صرافی',
         'providerEdit.subtitle': 'تنظیمات صرافی · {code}',
@@ -763,10 +763,10 @@ const locale: LocaleDef = {
         'providerEdit.reload.plain': '{prefix}.',
         'providerEdit.reload.ok': '{prefix}، و ربات صرافی‌هایش را دوباره بارگذاری کرد.',
         'providerEdit.reload.failed': '{prefix}، اما ربات بارگذاری مجدد نکرد: {error}. در راه‌اندازی بعدی ربات اعمال می‌شود.',
-        'providerEdit.footer': 'MarketBot · تنظیمات صرافی · کلید ذخیره‌شده جز به سمت ربات هرگز از پایگاه داده خارج نمی‌شود',
+        'providerEdit.footer': 'PCE · تنظیمات صرافی · کلید ذخیره‌شده جز به سمت ربات هرگز از پایگاه داده خارج نمی‌شود',
 
         // ---- برآورد فرصت‌ها ----
-        'opps.docTitle': 'MarketBot · برآورد فرصت‌ها',
+        'opps.docTitle': 'PCE · برآورد فرصت‌ها',
         'opps.summary.title': 'خلاصه',
         'opps.summary.hint': 'روی هرچه با فیلترهای پایین مطابقت دارد، نه فقط این صفحه',
         'opps.summary.loading': 'در حال بارگذاری خلاصه…',
@@ -961,14 +961,14 @@ const locale: LocaleDef = {
         'opps.summary.executedValue': '{executed} از {count}',
         'opps.summary.projectedVolume': 'حجم برآوردشده',
         'opps.summary.howToRead': 'این اعداد را چگونه بخوانیم',
-        'opps.footer': 'MarketBot · برآورد فرصت‌ها · دریافت از \u2066/backoffice/v1\u2069',
+        'opps.footer': 'PCE · برآورد فرصت‌ها · دریافت از \u2066/backoffice/v1\u2069',
 
         // ---- Missed opportunities ----
-        'missed.docTitle': 'MarketBot · فرصت‌های ازدست‌رفته',
+        'missed.docTitle': 'PCE · فرصت‌های ازدست‌رفته',
         'missed.loading': 'در حال بارگذاری فرصت‌های ازدست‌رفته…',
         'missed.empty': 'برای این فیلترها فرصتی از دست نرفته است',
         'missed.loadError': 'بارگذاری فرصت‌های ازدست‌رفته ممکن نشد: {error}',
-        'missed.footer': 'MarketBot · فرصت‌های ازدست‌رفته · دریافت از \u2066/backoffice/v1\u2069',
+        'missed.footer': 'PCE · فرصت‌های ازدست‌رفته · دریافت از \u2066/backoffice/v1\u2069',
         'missed.filters.title': 'فیلترها',
         'missed.filters.hint': 'همهٔ بخش‌های زیر از این فیلترها پیروی می‌کنند',
         'missed.filter.pair': 'جفت‌ارز',
@@ -1065,7 +1065,7 @@ const locale: LocaleDef = {
         'missed.leg.unknownHint': 'برای این صرافی موجودی ذخیره‌شده‌ای نیست، یا اعتبارش نامحدود است، پس این سمت از نظر موجودی بررسی نشد',
 
         // ---- معامله دستی ----
-        'manual.docTitle': 'MarketBot · معامله دستی',
+        'manual.docTitle': 'PCE · معامله دستی',
         'manual.order.title': 'سفارش',
         'manual.side': 'سمت',
         'manual.side.buy': 'خرید',
@@ -1199,14 +1199,14 @@ const locale: LocaleDef = {
         'manual.badge.simulation': 'شبیه‌سازی',
         'manual.badge.live': 'سفارش‌های واقعی',
         'manual.badge.offline': 'ربات آفلاین',
-        'manual.notice.unavailable': 'ربات در حال اجرا میز سفارش دستی ندارد. برای استفاده از این صفحه، نسخه‌ای از marketbot با سفارش دستی مستقر کنید.',
+        'manual.notice.unavailable': 'ربات در حال اجرا میز سفارش دستی ندارد. برای استفاده از این صفحه، نسخه‌ای از PCE با سفارش دستی مستقر کنید.',
         'manual.notice.disabled': 'ثبت سفارش روی ربات غیرفعال است. پیش‌نمایش کار می‌کند؛ برای ثبت سفارش MANUAL_ORDERS_ENABLED=true را روی ربات تنظیم کنید.',
         'manual.notice.simulation': 'SIMULATE_ORDERS روشن است: سفارش‌ها مسیریابی و ثبت می‌شوند، اما چیزی به صرافی نمی‌رسد.',
         'manual.configFailed': 'بارگذاری پیکربندی ربات ناموفق بود',
-        'manual.footer': 'MarketBot · معامله دستی · قیمت‌ها به تومان، حجم‌ها به دارایی پایه جفت‌ارز',
+        'manual.footer': 'PCE · معامله دستی · قیمت‌ها به تومان، حجم‌ها به دارایی پایه جفت‌ارز',
 
         // ---- آمار ----
-        'stats.docTitle': 'MarketBot · آمار',
+        'stats.docTitle': 'PCE · آمار',
         'stats.toolbar.filters': 'فیلترهای نمودار',
         'stats.toolbar.pair': 'جفت‌ارز',
         'stats.toolbar.tradingPair': 'جفت‌ارز معاملاتی',
@@ -1360,14 +1360,14 @@ const locale: LocaleDef = {
         'stats.threshold.tableEmpty': 'در این بازه هیچ فرصتی برای جاروب کردن نیست.',
         'stats.limitsUnavailable': 'کارمزدها و حداقل‌های سفارش در دسترس نیستند، پس قیمت‌ها خام نشان داده می‌شوند و فرصت‌ها را نمی‌توان با حداقل‌های صرافی سنجید.',
         'stats.loadFailed': 'بارگذاری آمار ممکن نشد.',
-        'stats.footer': 'MarketBot · آمار',
+        'stats.footer': 'PCE · آمار',
 
         // ---- نمودارها (مشترک) ----
         'charts.tableEmpty': 'در این بازه داده‌ای نیست.',
         'charts.tableTruncated': 'نمایش {limit} سطر نخست از {total} سطر.',
 
         // ---- بازار ----
-        'market.docTitle': 'MarketBot · بازار',
+        'market.docTitle': 'PCE · بازار',
         'market.pair': 'جفت‌ارز',
         'market.last': 'آخرین معامله',
         'market.price.hint': 'میانگین بهترین قیمت خرید و فروش در دفتر سفارش همهٔ صرافی‌ها و سفارش‌های کاربران - با هر تغییر دفتر سفارش جابه‌جا می‌شود، نه فقط وقتی معامله‌ای انجام شود',
@@ -1413,8 +1413,8 @@ const locale: LocaleDef = {
         'market.reconnecting': 'در حال اتصال دوباره…',
         'market.kafkaDown': 'صرافی در دسترس نیست',
         'market.notice.kafka': 'صرافی در دسترس نیست ({error}). تا داشبورد به Kafka وصل نشود، ثبت سفارش ممکن نیست.',
-        'market.notice.noBook': 'هنوز دفتری برای {pair} نیامده. آیا marketbot-engine با EXCHANGE_ENABLED=true در حال اجراست و ربات قیمت‌ها را منتشر می‌کند؟',
-        'market.notice.noUsers': 'هنوز کاربر آزمایشی‌ای وجود ندارد: marketbot-engine نخستین بار که با صرافی فعال اجرا شود آن‌ها را می‌سازد.',
+        'market.notice.noBook': 'هنوز دفتری برای {pair} نیامده. آیا موتور معاملات با EXCHANGE_ENABLED=true در حال اجراست و ربات قیمت‌ها را منتشر می‌کند؟',
+        'market.notice.noUsers': 'هنوز کاربر آزمایشی‌ای وجود ندارد: موتور معاملات نخستین بار که با صرافی فعال اجرا شود آن‌ها را می‌سازد.',
         'market.book.title': 'دفتر سفارش',
         'market.book.price': 'قیمت ({quote})',
         'market.book.amount': 'مقدار ({base})',
@@ -1558,7 +1558,7 @@ const locale: LocaleDef = {
         'market.footer': 'قیمت‌ها به تومان و با کارمزد هستند. سطح‌های صرافی‌ها دفتر یکپارچهٔ همهٔ صرافی‌هاست و سفارش کاربران در همین صرافی می‌نشیند. در حالت آزمایشی پرشدن در برابر نقدینگی صرافی‌ها فقط همین‌جا ثبت می‌شود؛ در حالت زنده ربات آن را نخست به‌صورت سفارش واقعی روی همان صرافی ثبت می‌کند.',
 
         // ---- ورود ----
-        'login.docTitle': 'ورود · MarketBot',
+        'login.docTitle': 'ورود · PCE',
         'login.brandSub': 'پنل مدیریت',
         'login.title': 'ورود',
         'login.subtitle': 'برای ادامه با حساب مدیر وارد شوید.',
@@ -1578,7 +1578,7 @@ const locale: LocaleDef = {
         'login.error.unreachable': 'دسترسی به سرور ممکن نیست. اتصال خود را بررسی و دوباره تلاش کنید.',
 
         // ---- مدیران ----
-        'admins.docTitle': 'مدیران · MarketBot',
+        'admins.docTitle': 'مدیران · PCE',
         'admins.panel.title': 'مدیران',
         'admins.panel.hint': 'همهٔ مدیران دسترسی کامل دارند، از جمله افزودن و حذف مدیران',
         'admins.col.username': 'مدیر',
@@ -1620,13 +1620,13 @@ const locale: LocaleDef = {
         'admins.error.mismatch': 'دو رمز یکسان نیستند.',
         'admins.error.current': 'رمز فعلی خود را وارد کنید.',
         'admins.empty': 'هنوز مدیری وجود ندارد.',
-        'admins.footer': 'MarketBot · مدیران · رمزها به‌صورت درهم‌سازی‌شده ذخیره می‌شوند و دوباره نمایش داده نمی‌شوند',
+        'admins.footer': 'PCE · مدیران · رمزها به‌صورت درهم‌سازی‌شده ذخیره می‌شوند و دوباره نمایش داده نمی‌شوند',
 
         // ---- Withdrawals ----
         "nav.withdrawals": "برداشت‌ها",
         "withdrawals.title": "برداشت‌ها",
         "withdrawals.subtitle": "بررسی درخواست‌های برداشت و مدیریت پرداخت‌ها",
-        "withdrawals.docTitle": "برداشت‌ها · MarketBot",
+        "withdrawals.docTitle": "برداشت‌ها · PCE",
         "withdrawals.hint": "درخواست‌های در انتظار بررسی نمایش داده می‌شوند. برای دریافت تغییرات، تازه‌سازی کنید.",
         "withdrawals.created": "زمان درخواست / شناسه",
         "withdrawals.user": "کاربر / حساب صرافی",
@@ -1652,7 +1652,7 @@ const locale: LocaleDef = {
         "withdrawals.explain.edit": "فقط درخواست‌های در انتظار بررسی قابل ویرایش هستند. تغییر مبلغ، وجه مسدودشده در کیف پول را تنظیم می‌کند.",
         "withdrawals.explain.approve": "این درخواست به وضعیت در حال پردازش منتقل می‌شود و وجه مسدود می‌ماند. این عملیات پرداخت بانکی یا رمزارزی انجام نمی‌دهد.",
         "withdrawals.explain.reject": "این درخواست رد می‌شود و وجه مسدودشده به موجودی قابل استفاده کاربر بازمی‌گردد.",
-        "withdrawals.explain.paid": "پرداختی را که خارج از MarketBot انجام شده ثبت کنید. مبلغ مسدودشده از کیف پول کسر می‌شود. پیش از تأیید، مقصد و شماره پیگیری پرداخت را بررسی کنید.",
+        "withdrawals.explain.paid": "پرداختی را که خارج از PCE انجام شده ثبت کنید. مبلغ مسدودشده از کیف پول کسر می‌شود. پیش از تأیید، مقصد و شماره پیگیری پرداخت را بررسی کنید.",
         "withdrawals.status.pending": "در انتظار بررسی",
         "withdrawals.status.processing": "در حال پردازش",
         "withdrawals.status.paid": "پرداخت‌شده",
