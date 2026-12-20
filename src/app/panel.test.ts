@@ -11,7 +11,7 @@ test('backoffice shares the admin API with separate navigation and home', async 
     const { API_BASE } = await import('../shared/api/client');
     const { HOME_PATH } = await import('./panel');
     const paths = NAV.flatMap(group => group.items.map(item => item.href));
-    expect(paths).toEqual(['/customers', '/bank-accounts', '/withdrawals', '/deposits', '/payments', '/ledger', '/auctions', '/p2p', '/admins']);
+    expect(paths).toEqual(['/customers', '/referrals', '/bank-accounts', '/withdrawals', '/deposits', '/payments', '/ledger', '/auctions', '/p2p', '/admins']);
     expect(API_BASE).toBe('/backoffice/v1');
     expect(normalizePath('/')).toBe('/customers');
     expect(HOME_PATH).toBe('/customers');
