@@ -42,7 +42,7 @@ const locale: LocaleDef = {
         'ops.deposits': 'Deposits',
         'ops.payments': 'Payments',
         'ops.ledger': 'Ledger transactions',
-        'ops.auctions': 'Auctions',
+        'ops.auctions': 'Orders',
         'ops.p2p': 'Peer-to-peer',
         'ops.withdrawals': 'Withdrawals',
         'ops.user': 'User ID',
