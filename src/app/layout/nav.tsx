@@ -83,6 +83,7 @@ export const PAGES: Record<string, PageMeta> = {
     '/providers': { title: 'page.providers.title', subtitle: 'page.providers.sub', docTitle: 'providers.docTitle', link: { href: '/dashboard', label: 'nav.overview' } },
     '/provider-edit': { title: 'page.providerEdit.title', subtitle: 'page.providerEdit.sub', docTitle: 'providerEdit.docTitle', link: { href: '/providers', label: 'nav.providers' }, nav: '/providers' },
     '/withdrawals': { title: 'withdrawals.title', subtitle: 'withdrawals.subtitle', docTitle: 'withdrawals.docTitle', status: 'status.loading' },
+    '/referrals': { title: 'referrals.title', subtitle: 'referrals.subtitle', docTitle: 'referrals.title' },
     '/customers': { title: 'customers.title', subtitle: 'customers.subtitle', docTitle: 'customers.title' },
     '/admins': { title: 'page.admins.title', subtitle: 'page.admins.sub', docTitle: 'admins.docTitle', status: 'status.loading' },
 };
@@ -100,7 +101,7 @@ export function pageFor(path: string): PageMeta {
 const operationItem = (path: string, label: string): NavItem => ({href: path, label,
     icon: icon(<><rect x="3" y="3" width="18" height="18" rx="2" /><path d="M7 8h10M7 12h10M7 16h6" /></>)});
 export const NAV: NavGroup[] = IS_BACKOFFICE ? [
-    {label: 'ops.customers', items: [operationItem('/customers', 'customers.title'), operationItem('/bank-accounts', 'ops.bank-accounts')]},
+    {label: 'ops.customers', items: [operationItem('/customers', 'customers.title'), operationItem('/referrals', 'referrals.title'), operationItem('/bank-accounts', 'ops.bank-accounts')]},
     {label: 'ops.money', items: ['withdrawals','deposits','payments','ledger'].map(name => operationItem(`/${name}`, `ops.${name}`))},
     {label: 'ops.trading', items: ['auctions','p2p'].map(name => operationItem(`/${name}`, `ops.${name}`))},
     {label: 'nav.group.configuration', items: [operationItem('/admins', 'nav.admins')]},

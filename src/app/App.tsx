@@ -29,6 +29,7 @@ const RequestLogs = lazy(() => import('../features/request-logs/RequestLogsPage'
 const Providers = lazy(() => import('../features/providers/ProvidersPage'));
 const ProviderEdit = lazy(() => import('../features/providers/ProviderEditPage'));
 const Withdrawals = lazy(() => import('../features/withdrawals/WithdrawalsPage'));
+const Referrals = lazy(() => import('../features/referrals/ReferralsPage'));
 const Customers = lazy(() => import('../features/customers/CustomersPage'));
 const Admins = lazy(() => import('../features/admins/AdminsPage'));
 
@@ -69,6 +70,7 @@ export default function App() {
                                 <Route path="p2p" element={<P2PReviews />} />
                                 <Route path="withdrawals" element={<Withdrawals />} />
                                 <Route path="customers" element={<Customers />} />
+                                <Route path="referrals" element={<Referrals />} />
                             </>}
                             <Route path="admins" element={<Admins />} />
                             <Route path="*" element={<Navigate to={HOME_PATH} replace />} />
