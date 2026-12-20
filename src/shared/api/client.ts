@@ -75,7 +75,11 @@ export async function request<T>(path: string, { method = 'GET', params, body, h
         url: apiUrl(qs ? `${path}?${qs}` : path),
         method,
         signal,
-        headers: { ...(body !== undefined ? { 'Content-Type': 'application/json' } : {}), ...headers },
+        headers: {
+            ...(!['GET', 'HEAD', 'OPTIONS'].includes(method.toUpperCase()) ? { 'x-marketbot-intent': 'backoffice-operation' } : {}),
+            ...(body !== undefined ? { 'Content-Type': 'application/json' } : {}),
+            ...headers,
+        },
         data: body !== undefined ? JSON.stringify(body) : undefined,
     });
     if (res.status < 200 || res.status >= 300) throw new ApiError(res.status, res.data ?? {});
