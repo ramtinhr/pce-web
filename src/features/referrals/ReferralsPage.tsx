@@ -5,7 +5,8 @@ import { useLiveQuery } from '../../shared/hooks/useLiveQuery';
 import { DataTable, Notice, Panel } from '../../shared/ui';
 import '../customers/customers.css';
 
-type Customer = { id: string; display_name: string; username: string };
+import { ReferralUserPicker, type ReferralUser } from './ReferralUserPicker';
+
 type Referral = {
     id: string; code: string; label: string | null; display_name: string;
     username: string; signup_goal: number; completed_signups: number; is_default: boolean;
@@ -13,9 +14,7 @@ type Referral = {
 
 export default function ReferralsPage() {
     const { t } = useI18n();
-    const [search, setSearch] = useState('');
-    const [query, setQuery] = useState('');
-    const [user, setUser] = useState('');
+    const [user, setUser] = useState<ReferralUser | null>(null);
     const [label, setLabel] = useState('');
     const [goal, setGoal] = useState('5');
     const [offset, setOffset] = useState(0);
@@ -23,10 +22,6 @@ export default function ReferralsPage() {
     const [message, setMessage] = useState('');
     const [error, setError] = useState('');
     const pending = useRef(false);
-    const users = useLiveQuery({
-        errorBanner: 'none', queryKey: ['referral-customers', query], enabled: Boolean(query),
-        queryFn: ({ signal }) => request<{ users: Customer[] }>('/users', { params: { q: query, limit: 25 }, signal }),
-    });
     const referrals = useLiveQuery({
         errorBanner: 'none', queryKey: ['referrals', offset],
         queryFn: ({ signal }) => request<{ referrals: Referral[]; has_more: boolean }>('/referrals', { params: { offset }, signal }),
@@ -41,7 +36,7 @@ export default function ReferralsPage() {
         setMessage('');
         try {
             const result = await request<{ referral: Referral }>('/referrals', {
-                method: 'POST', body: { owner_id: user, label, signup_goal: Number(goal) },
+                method: 'POST', body: { owner_id: user.id, label, signup_goal: Number(goal) },
             });
             setLabel('');
             setMessage(result.referral.code);
@@ -57,22 +52,9 @@ export default function ReferralsPage() {
 
     return <div className="customers-workspace">
         <Panel title={t('referrals.create')}>
-            <form className="customer-form" onSubmit={(event) => {
-                event.preventDefault();
-                setUser('');
-                setQuery(search.trim());
-            }}>
-                <label>{t('customers.search')}<input required maxLength={100} value={search} onChange={(event) => setSearch(event.target.value)} /></label>
-                <button className="btn" disabled={busy || users.isFetching}>{t('customers.search')}</button>
-            </form>
-            {users.error && <Notice tone="red">{users.error.message}</Notice>}
-            {query && users.data?.users.length === 0 && <Notice>{t('customers.empty')}</Notice>}
             <form className="customer-form" onSubmit={create}>
                 <fieldset className="customer-field-grid" disabled={busy}>
-                    <label>{t('customers.customer')}<select required value={user} onChange={(event) => setUser(event.target.value)}>
-                        <option value="">—</option>
-                        {users.data?.users.map((customer) => <option key={customer.id} value={customer.id}>{customer.display_name} (@{customer.username})</option>)}
-                    </select></label>
+                    <ReferralUserPicker value={user} onChange={setUser} disabled={busy} />
                     <label>{t('referrals.label')}<input maxLength={100} value={label} onChange={(event) => setLabel(event.target.value)} /></label>
                     <label>{t('referrals.goal')}<input required type="number" min={1} max={1000000} step={1} value={goal} onChange={(event) => setGoal(event.target.value)} /></label>
                     <div className="customer-actions"><button className="btn primary" disabled={!user}>{t('referrals.create')}</button></div>

@@ -54,6 +54,9 @@ const locale: LocaleDef = {
 
         "customers.bank_withdrawals": "Bank & legacy withdrawals",
         "customers.rial_trades": "Rial trades",
+        "referrals.changeUser": "Change user",
+        "referrals.userSearchFailed": "Search failed. Close the list and try again.",
+        "referrals.refineUserSearch": "Type more to narrow the results.",
         "referrals.title": "Referrals",
         "referrals.subtitle": "Manage customer referral codes and signup goals",
         "referrals.create": "Create referral code",

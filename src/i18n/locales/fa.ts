@@ -75,6 +75,9 @@ const locale: LocaleDef = {
 
         "customers.bank_withdrawals": "برداشت‌های بانکی و قدیمی",
         "customers.rial_trades": "معاملات ریالی",
+        "referrals.changeUser": "تغییر کاربر",
+        "referrals.userSearchFailed": "جستجو ناموفق بود. فهرست را ببندید و دوباره تلاش کنید.",
+        "referrals.refineUserSearch": "برای محدود کردن نتایج، عبارت دقیق‌تری وارد کنید.",
         "referrals.title": "دعوت از دوستان",
         "referrals.subtitle": "مدیریت کدهای دعوت و هدف ثبت‌نام",
         "referrals.create": "ساخت کد دعوت",
