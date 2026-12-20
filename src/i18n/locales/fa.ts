@@ -63,7 +63,7 @@ const locale: LocaleDef = {
         'ops.deposits': 'واریزها',
         'ops.payments': 'پرداخت‌ها',
         'ops.ledger': 'تراکنش‌های دفتر کل',
-        'ops.auctions': 'حراج‌ها',
+        'ops.auctions': 'سفارش‌ها',
         'ops.p2p': 'همتا به همتا',
         'ops.withdrawals': 'برداشت‌ها',
         'ops.user': 'شناسه کاربر',
