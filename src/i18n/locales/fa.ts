@@ -58,7 +58,7 @@ const locale: LocaleDef = {
 
         'ops.customers': 'مدیریت کاربران',
         'ops.money': 'گردش وجوه',
-        'ops.trading': 'معاملات',
+        'ops.trading': 'بازار معاملات',
         'ops.bank-accounts': 'حساب‌های بانکی',
         'ops.deposits': 'واریزها',
         'ops.payments': 'پرداخت‌ها',
@@ -282,7 +282,7 @@ const locale: LocaleDef = {
         'error.requestFailed': 'درخواست ناموفق بود',
 
         // ---- پوسته ----
-        'shell.brandSub': 'پایش آربیتراژ',
+        'shell.brandSub': 'پنل مدیریت',
         'shell.tagline': 'ربات آربیتراژ بین‌صرافی',
         'shell.toggleMenu': 'باز و بسته کردن منو',
         'shell.themeLabel': 'پوسته',
@@ -294,7 +294,9 @@ const locale: LocaleDef = {
 
         'nav.group.monitor': 'پایش',
         'nav.group.trading': 'معامله',
-        'nav.group.reports': 'گزارش‌ها',
+        'nav.group.finance': 'امور مالی',
+        'nav.group.activity': 'فعالیت معاملاتی',
+        'nav.label': 'ناوبری اصلی',
         'nav.group.diagnostics': 'عیب‌یابی',
         'nav.group.configuration': 'پیکربندی',
         'nav.overview': 'نمای کلی',

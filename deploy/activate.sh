@@ -53,7 +53,7 @@ ready() {
   if ! compose up -d --remove-orphans --wait --wait-timeout 120; then return 1; fi
   # Confirm each application container uses the resolved local release image.
   for service in "${services[@]}"; do
-    # Rollback may target a release created before the backoffice service existed.
+    # A previous release can have a different set of services.
     if [[ "$PWD" != "$release" ]] && ! compose config --services | grep -qx "$service"; then continue; fi
     container=$(compose ps -a -q "$service") || return 1
     [[ -n "$container" ]] || return 1

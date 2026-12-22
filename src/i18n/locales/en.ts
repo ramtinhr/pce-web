@@ -37,7 +37,7 @@ const locale: LocaleDef = {
 
         'ops.customers': 'User operations',
         'ops.money': 'Money movement',
-        'ops.trading': 'Trading',
+        'ops.trading': 'Marketplace',
         'ops.bank-accounts': 'Bank accounts',
         'ops.deposits': 'Deposits',
         'ops.payments': 'Payments',
@@ -261,7 +261,7 @@ const locale: LocaleDef = {
         'error.requestFailed': 'Request failed',
 
         // ---- App shell ----
-        'shell.brandSub': 'Arbitrage monitor',
+        'shell.brandSub': 'Admin workspace',
         'shell.tagline': 'Cross-exchange arbitrage bot',
         'shell.toggleMenu': 'Toggle menu',
         'shell.themeLabel': 'Theme',
@@ -273,7 +273,9 @@ const locale: LocaleDef = {
 
         'nav.group.monitor': 'Monitor',
         'nav.group.trading': 'Trading',
-        'nav.group.reports': 'Reports',
+        'nav.group.finance': 'Finance',
+        'nav.group.activity': 'Trade activity',
+        'nav.label': 'Main navigation',
         'nav.group.diagnostics': 'Diagnostics',
         'nav.group.configuration': 'Configuration',
         'nav.overview': 'Overview',
@@ -1552,7 +1554,7 @@ const locale: LocaleDef = {
 
         // ---- Sign-in ----
         'login.docTitle': 'Sign in · PCE',
-        'login.brandSub': 'Backoffice',
+        'login.brandSub': 'Admin workspace',
         'login.title': 'Sign in',
         'login.subtitle': 'Use your admin account to continue.',
         'login.username': 'Username',

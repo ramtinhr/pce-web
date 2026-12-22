@@ -1,4 +1,4 @@
-import { HOME_PATH, IS_BACKOFFICE } from '../panel';
+import { HOME_PATH } from '../panel';
 import type { ReactNode } from 'react';
 
 import { Icon } from '../../shared/ui';
@@ -8,49 +8,66 @@ import { Icon } from '../../shared/ui';
 
 const icon = (paths: ReactNode) => <Icon>{paths}</Icon>;
 
-export interface NavItem { href: string; label: string; icon: ReactNode }
-export interface NavGroup { label: string; items: NavItem[] }
+export interface NavItem { href: string; label: string }
+export interface NavGroup { label: string; icon: ReactNode; items: NavItem[] }
 
-const TRADING_NAV: NavGroup[] = [
+const item = (href: string, label: string): NavItem => ({ href, label });
+
+const monitoring = icon(<><rect x="3" y="4" width="18" height="13" rx="2" /><path d="M7 11h3l2-3 2 5 2-2h1M8 21h8M12 17v4" /></>);
+const trading = icon(<><path d="M5 3v4m0 8v6m7-18v9m0 6v3m7-18v3m0 8v7" /><rect x="3" y="7" width="4" height="8" rx="1" /><rect x="10" y="12" width="4" height="6" rx="1" /><rect x="17" y="6" width="4" height="8" rx="1" /></>);
+const finance = icon(<><path d="M20 8V6a2 2 0 0 0-2-2H5a2 2 0 0 0 0 4h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6" /><path d="M21 12h-5a2 2 0 0 0 0 4h5" /></>);
+const activity = icon(<><path d="M3 4v16h18M7 15l4-5 4 2 5-6" /><path d="M16 6h4v4" /></>);
+const diagnostics = icon(<><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5M7 11h2l1.5-3 1.5 4 1-1h1" /></>);
+const configuration = icon(<><path d="M4 6h16M4 12h16M4 18h16M8 3v6m8 0v6m-6 0v6" /></>);
+const customers = icon(<><circle cx="9" cy="8" r="3" /><path d="M3 20v-2a6 6 0 0 1 12 0v2M16 5a3 3 0 0 1 0 6m2 3a4 4 0 0 1 3 4v2" /></>);
+const moneyMovement = icon(<><path d="M3 8h17m-4-4 4 4-4 4M21 16H4m4-4-4 4 4 4" /></>);
+const marketplace = icon(<><path d="M3 10l2-6h14l2 6M4 13v7h16v-7M9 20v-5h6v5M3 10a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0H3" /></>);
+
+export const NAV: NavGroup[] = [
     {
         label: 'nav.group.monitor',
-        items: [
-            { href: '/dashboard', label: 'nav.overview', icon: icon(<><rect x="3" y="3" width="7" height="9" rx="1.5" /><rect x="14" y="3" width="7" height="5" rx="1.5" /><rect x="14" y="12" width="7" height="9" rx="1.5" /><rect x="3" y="16" width="7" height="5" rx="1.5" /></>) },
-            { href: '/statistics', label: 'nav.statistics', icon: icon(<><path d="M3 3v16a2 2 0 0 0 2 2h16" /><path d="M7 15l3.5-4.5 3 2.5L18 7" /></>) },
-        ],
+        icon: monitoring,
+        items: [item('/dashboard', 'nav.overview'), item('/statistics', 'nav.statistics')],
     },
     {
         label: 'nav.group.trading',
-        items: [
-            { href: '/market', label: 'nav.market', icon: icon(<><path d="M4 20V10M9.5 20V4M15 20v-8M20.5 20V7" /><path d="M2.5 10h3M8 4h3M13.5 12h3M19 7h3" /></>) },
-            { href: '/manual-trade', label: 'nav.manualTrade', icon: icon(<><path d="M7 4v16M3 16l4 4 4-4" /><path d="M17 20V4M13 8l4-4 4 4" /></>) },
-        ],
+        icon: trading,
+        items: [item('/market', 'nav.market'), item('/manual-trade', 'nav.manualTrade')],
     },
     {
-        label: 'nav.group.reports',
-        items: [
-            { href: '/incidents', label: 'nav.incidents', icon: icon(<><path d="M12 2 1 21h22L12 2z" /><path d="M12 9v5" /><circle cx="12" cy="17.5" r="0.6" fill="currentColor" stroke="none" /></>) },
-            { href: '/balances', label: 'nav.balances', icon: icon(<><rect x="2.5" y="6" width="19" height="13" rx="2" /><path d="M2.5 10h19" /><circle cx="17" cy="14.5" r="1" fill="currentColor" stroke="none" /></>) },
-            { href: '/reconciliation', label: 'nav.reconciliation', icon: icon(<><path d="M7 3v14M4 6l3-3 3 3" /><path d="M17 21V7M14 18l3 3 3-3" /></>) },
-            { href: '/profit', label: 'nav.profit', icon: icon(<><path d="M3 17l6-6 4 4 8-8" /><path d="M15 7h6v6" /></>) },
-            { href: '/orders', label: 'nav.orders', icon: icon(<><path d="M6 3h9l3 3v15H6z" /><path d="M9 11h6M9 15h6M9 7h3" /></>) },
-            { href: '/opportunities', label: 'nav.opportunities', icon: icon(<><path d="M3 20h18" /><rect x="5" y="12" width="3.5" height="6" rx="1" /><rect x="10.25" y="8" width="3.5" height="10" rx="1" /><rect x="15.5" y="4" width="3.5" height="14" rx="1" /></>) },
-            { href: '/missed-opportunities', label: 'nav.missed', icon: icon(<><rect x="2.5" y="6" width="19" height="13" rx="2" /><path d="M2.5 10h19" /><path d="M12 13v4M10 15h4" /></>) },
-        ],
+        label: 'nav.group.finance',
+        icon: finance,
+        items: [item('/balances', 'nav.balances'), item('/reconciliation', 'nav.reconciliation'), item('/profit', 'nav.profit')],
+    },
+    {
+        label: 'nav.group.activity',
+        icon: activity,
+        items: [item('/orders', 'nav.orders'), item('/opportunities', 'nav.opportunities'), item('/missed-opportunities', 'nav.missed')],
     },
     {
         label: 'nav.group.diagnostics',
-        items: [
-            { href: '/order-audit', label: 'nav.orderAudit', icon: icon(<><path d="M4 6h7M4 12h7M4 18h7" /><path d="M15 8l2.5 2.5L22 6" /><path d="M15 18l2.5 2.5L22 16" /></>) },
-            { href: '/request-logs', label: 'nav.requestLogs', icon: icon(<><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><path d="M14 2v6h6M9 13h6M9 17h6" /></>) },
-        ],
+        icon: diagnostics,
+        items: [item('/incidents', 'nav.incidents'), item('/order-audit', 'nav.orderAudit'), item('/request-logs', 'nav.requestLogs')],
+    },
+    {
+        label: 'ops.customers',
+        icon: customers,
+        items: [item('/customers', 'customers.title'), item('/referrals', 'referrals.title'), item('/bank-accounts', 'ops.bank-accounts')],
+    },
+    {
+        label: 'ops.money',
+        icon: moneyMovement,
+        items: ['withdrawals', 'deposits', 'payments', 'ledger'].map(name => item(`/${name}`, `ops.${name}`)),
+    },
+    {
+        label: 'ops.trading',
+        icon: marketplace,
+        items: [item('/auctions', 'ops.auctions'), item('/p2p', 'ops.p2p')],
     },
     {
         label: 'nav.group.configuration',
-        items: [
-            { href: '/providers', label: 'nav.providers', icon: icon(<><rect x="3" y="4" width="18" height="7" rx="2" /><rect x="3" y="13" width="18" height="7" rx="2" /><circle cx="7.5" cy="7.5" r="1" fill="currentColor" stroke="none" /><circle cx="7.5" cy="16.5" r="1" fill="currentColor" stroke="none" /></>) },
-            { href: '/admins', label: 'nav.admins', icon: icon(<><circle cx="9" cy="8" r="3.5" /><path d="M2.5 20a6.5 6.5 0 0 1 13 0" /><path d="M19 8v6M16 11h6" /></>) },
-        ],
+        icon: configuration,
+        items: [item('/providers', 'nav.providers'), item('/admins', 'nav.admins')],
     },
 ];
 
@@ -98,14 +115,7 @@ export function pageFor(path: string): PageMeta {
     return PAGES[path] || PAGES[HOME_PATH];
 }
 
-const operationItem = (path: string, label: string): NavItem => ({href: path, label,
-    icon: icon(<><rect x="3" y="3" width="18" height="18" rx="2" /><path d="M7 8h10M7 12h10M7 16h6" /></>)});
-export const NAV: NavGroup[] = IS_BACKOFFICE ? [
-    {label: 'ops.customers', items: [operationItem('/customers', 'customers.title'), operationItem('/referrals', 'referrals.title'), operationItem('/bank-accounts', 'ops.bank-accounts')]},
-    {label: 'ops.money', items: ['withdrawals','deposits','payments','ledger'].map(name => operationItem(`/${name}`, `ops.${name}`))},
-    {label: 'ops.trading', items: ['auctions','p2p'].map(name => operationItem(`/${name}`, `ops.${name}`))},
-    {label: 'nav.group.configuration', items: [operationItem('/admins', 'nav.admins')]},
-] : TRADING_NAV;
+
 for (const name of ['bank-accounts','deposits','payments','ledger','auctions','p2p']) {
     PAGES[`/${name}`] = {title: `ops.${name}`, subtitle: '', docTitle: `ops.${name}`};
 }
