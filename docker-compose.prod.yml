@@ -24,7 +24,7 @@ services:
       WEB_HOST: 127.0.0.1
       # Must match WEB_PORT in marketbot-api's .env, where its nginx looks.
       WEB_PORT: ${WEB_PORT:-8081}
-      # Existing API ingress may still forward the backoffice hostname here.
+      # pce-api routes the backoffice hostname to this listener.
       LEGACY_BACKOFFICE_LISTEN: "listen 127.0.0.1:${BACKOFFICE_PORT:-8083};"
     network_mode: host
     restart: unless-stopped

@@ -86,4 +86,4 @@ upstream must also match its selected domain and port.
 
 Source delivery builds one web image. Image delivery pulls the same single CI
 image. The production Compose service serves trading and customer operations
-together. See [backoffice migration](BACKOFFICE.md) for ingress compatibility.
+together. See [backoffice migration](BACKOFFICE.md) for backoffice hostname routing.
