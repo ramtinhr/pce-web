@@ -10,8 +10,6 @@
   },
   "scripts": {
     "dev": "vite",
-    "dev:backoffice": "vite --mode backoffice --port 5174",
-    "build:backoffice": "tsc -b && vite build --mode backoffice --outDir dist-backoffice",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
     "typecheck": "tsc -b",

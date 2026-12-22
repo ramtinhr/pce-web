@@ -11,12 +11,14 @@ export function Topbar({ page }: { page: PageMeta }) {
     const { t } = useI18n();
     const titles = usePageStatusStore((s) => s.titles);
     const topbarRight = usePageStatusStore((s) => s.topbarRight);
+    const sidebarOpen = useShellStore((s) => s.sidebarOpen);
     const toggleSidebar = useShellStore((s) => s.toggleSidebar);
 
     return (
         <div className="topbar">
             <div className="topbar-title">
-                <button className="menu-btn" type="button" aria-label={t('shell.toggleMenu')} onClick={toggleSidebar}>
+                <button id="sidebar-toggle" className="menu-btn" type="button" aria-label={t('shell.toggleMenu')}
+                        aria-expanded={sidebarOpen} aria-controls="app-sidebar" onClick={toggleSidebar}>
                     <MenuIcon />
                 </button>
                 <div>

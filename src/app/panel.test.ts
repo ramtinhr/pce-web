@@ -1,31 +1,16 @@
-import { afterEach, expect, test, vi } from 'vitest';
+import { expect, test, vi } from 'vitest';
 
 vi.mock('../shared/ui', () => ({ Icon: () => null }));
 
-afterEach(() => { vi.unstubAllEnvs(); vi.resetModules(); });
-
-test('backoffice shares the admin API with separate navigation and home', async () => {
-    vi.stubEnv('VITE_PANEL', 'backoffice');
-    vi.stubEnv('VITE_API_BASE', '');
-    const { NAV, normalizePath } = await import('./layout/nav');
-    const { API_BASE } = await import('../shared/api/client');
-    const { HOME_PATH } = await import('./panel');
+test('one sidebar exposes trading and backoffice pages with a single home and admin link', async () => {
+    const { NAV, normalizePath, PAGES } = await import('./layout/nav');
     const paths = NAV.flatMap(group => group.items.map(item => item.href));
-    expect(paths).toEqual(['/customers', '/referrals', '/bank-accounts', '/withdrawals', '/deposits', '/payments', '/ledger', '/auctions', '/p2p', '/admins']);
-    expect(API_BASE).toBe('/backoffice/v1');
-    expect(normalizePath('/')).toBe('/customers');
-    expect(HOME_PATH).toBe('/customers');
-});
 
-test('trading panel excludes customer operations and retains its API', async () => {
-    vi.stubEnv('VITE_PANEL', 'trading');
-    vi.stubEnv('VITE_API_BASE', '');
-    const { NAV, normalizePath } = await import('./layout/nav');
-    const { API_BASE } = await import('../shared/api/client');
-    const paths = NAV.flatMap(group => group.items.map(item => item.href));
-    expect(paths).toContain('/market');
-    expect(paths).not.toContain('/customers');
-    expect(paths).not.toContain('/withdrawals');
-    expect(API_BASE).toBe('/backoffice/v1');
+    expect(paths).toHaveLength(new Set(paths).size);
+    expect(paths).toEqual(expect.arrayContaining([
+        '/dashboard', '/market', '/providers', '/customers', '/referrals', '/bank-accounts',
+        '/withdrawals', '/deposits', '/payments', '/ledger', '/auctions', '/p2p', '/admins',
+    ]));
+    expect(paths.every(path => path in PAGES)).toBe(true);
     expect(normalizePath('/')).toBe('/dashboard');
 });

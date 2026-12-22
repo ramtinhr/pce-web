@@ -28,7 +28,7 @@ export default function Layout() {
     return (
         <div className="app-shell">
             <div className="sidebar-scrim" onClick={() => useShellStore.getState().setSidebarOpen(false)} />
-            <Sidebar activeHref={page.nav || path} />
+            <Sidebar activeHref={page.nav || path} pathname={path} />
             <div className="main">
                 <Topbar page={page} />
                 <div className="container">

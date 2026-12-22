@@ -1,7 +1,6 @@
 # marketbot-web
 
-Customer operations now have a separate build and deployment for
-`backoffice.parscryptoexchange.com`: see [backoffice deployment](deploy/BACKOFFICE.md).
+Trading and customer operations share a single dashboard. See [backoffice migration](deploy/BACKOFFICE.md) for deployment details.
 
 CI/CD setup and runtime secret templates: [deploy/README.md](deploy/README.md).
 
@@ -37,7 +36,7 @@ builds on the host, with CI image transfer available as a fallback. Configure
 
 The app calls `API_BASE`, from `src/lib/api.ts`: same-origin `/backoffice/v1` unless `VITE_API_BASE` is set at build time.
 
-- **Same origin (recommended).** Serve `dist/` from the nginx that fronts the API, or use the image here: `docker build -t marketbot-web . && docker run -e API_UPSTREAM=http://127.0.0.1:8080 -e WEB_PORT=8081 --network host marketbot-web`. `deploy/nginx.conf.template` serves the app with an SPA fallback, proxies `/api/` (including the market page's WebSocket at `/backoffice/v1/exchange/ws`) and `/health`.
+- **Same origin (recommended).** Serve `dist/` from the nginx that fronts the API, or use the image here: `docker build -t marketbot-web . && docker run -e API_UPSTREAM=http://127.0.0.1:8080 -e WEB_PORT=8081 --network host marketbot-web`. `deploy/nginx.conf.template` serves the app with an SPA fallback, proxies `/backoffice/v1/` (including the market page's WebSocket at `/backoffice/v1/exchange/ws`) and `/health`.
 - **Another origin.** Not supported for signed-in use: the API's session cookie is `SameSite=Strict` and CORS is open without credentials, so a dashboard on another site could sign in and still be answered 401 on everything else. Serve it the way `deploy/nginx.conf.template` does, with `/api` proxied on the same origin.
 
 ## Sign-in
@@ -89,7 +88,7 @@ English and Persian (فارسی), switched without a reload from the sidebar foo
 
 ## Withdrawals
 
-In the separate backoffice build, `/withdrawals` lists the Mini App's withdrawal requests with status and search
+The Money movement section’s `/withdrawals` page lists the Mini App's withdrawal requests with status and search
 filters. Admins can edit pending requests (amount, destination, network,
 beneficiary and note), approve them for processing, or reject them to release
 the reserved balance. After paying externally, use **Mark paid** with the payout
@@ -110,7 +109,7 @@ is unavailable, financial submission stops before sending.
 
 ### Customer management
 
-Open **Customers** in the backoffice sidebar (`/customers`). Search by name, phone, email or
+Open **Users** under **User operations** (`/customers`). Search by name, phone, email or
 national ID; real customers are shown by default. Each customer has profile,
 wallet, bank-account, activity and admin-history sections. Wallet adjustments
 require a reason and a review step and preserve exact decimal strings and
