@@ -34,6 +34,13 @@ const locale: LocaleDef = {
     // falling through to DejaVu Sans Mono, which does not shape them.
     monoFont: "'SF Mono', 'Cascadia Code', Consolas, 'Roboto Mono', 'Vazirmatn', 'Noto Sans Arabic', monospace",
     strings: {
+        'exchange.all': 'همهٔ صرافی‌ها',
+        'exchange.search': 'جستجوی صرافی',
+        'exchange.clear': 'پاک کردن انتخاب‌ها',
+        'exchange.only': 'فقط این',
+        'exchange.onlyName': 'فقط {name}',
+        'exchange.empty': 'صرافی پیدا نشد',
+        'exchange.remove': 'حذف صرافی ناموجود',
         'p2p.title': 'بررسی پرداخت‌های همتا به همتا',
         'p2p.hint': 'پرداخت‌های مورد اختلاف و فیش‌های تأییدنشده پس از ۳۰ دقیقه',
         'p2p.admin_review': 'نیازمند بررسی',

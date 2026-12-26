@@ -120,19 +120,6 @@ export function useOrderTicket(config: DeskConfig | undefined) {
         }
     }
 
-    function toggleVenue(code: string) {
-        const all = (config?.providers || []).map((p) => p.code);
-        let next: Set<string>;
-        if (form.venues.size === 0) {
-            // From "all", a click means "only this one".
-            next = new Set([code]);
-        } else {
-            next = new Set(form.venues);
-            if (next.has(code)) next.delete(code); else next.add(code);
-        }
-        edit({ venues: next.size === all.length ? new Set() : next });
-    }
-
     async function runPreview() {
         if (!modeOf(request)) {
             status.showError(msg('manual.preview.needInput'));
@@ -195,7 +182,6 @@ export function useOrderTicket(config: DeskConfig | undefined) {
     return {
         form,
         edit,
-        toggleVenue,
         mode,
         restAllowed: mode === 'price_and_volume',
         preview,

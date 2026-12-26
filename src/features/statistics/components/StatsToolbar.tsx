@@ -1,7 +1,8 @@
+import { ExchangePicker } from '../../../shared/ui/ExchangePicker';
 import { Fragment, type ReactNode } from 'react';
 
 import { useI18n } from '../../../i18n';
-import { cx, providerColor, providerLabel } from '../../../shared/lib';
+import { cx } from '../../../shared/lib';
 import { Segmented } from '../../../shared/ui';
 import type { Range } from '../model';
 import type { SetControls, StatsControls } from '../useStatsControls';
@@ -25,24 +26,6 @@ function Switch({ checked, onChange, label }: { checked: boolean; onChange: (on:
             <span className="track"></span>
             <span>{label}</span>
         </label>
-    );
-}
-
-function ProviderChips({ toggles }: { toggles: ProviderToggles }) {
-    const { t } = useI18n();
-    const { known, isEnabled, toggle } = toggles;
-    if (known === null) return <span className="panel-hint">{t('status.loading')}</span>;
-    if (!known.length) return <span className="panel-hint">{t('stats.noProviders')}</span>;
-    return (
-        <>
-            {known.map((code) => (
-                <label key={code} className={cx('series-chip', !isEnabled(code) && 'off')}>
-                    <input type="checkbox" checked={isEnabled(code)} onChange={(e) => toggle(code, e.target.checked)} />
-                    <span className="series-swatch" style={{ background: providerColor(code) }}></span>
-                    <span>{providerLabel(code)}</span>
-                </label>
-            ))}
-        </>
     );
 }
 
@@ -75,7 +58,8 @@ export function StatsToolbar({ controls, set, symbols, toggles, sideLabels, onRe
                        options={RANGES.map((r) => ({ value: r, label: t(`stats.range.${r}`) }))} />
         </Group>,
         <Group key="providers" label={t('stats.toolbar.providers')}>
-            <div className="series-toggles"><ProviderChips toggles={toggles} /></div>
+            {toggles.known === null ? <span>{t('status.loading')}</span> :
+                <ExchangePicker codes={toggles.known} selection={toggles.enabled} onApply={toggles.setEnabled} />}
         </Group>,
         <Group key="prices" label={t('stats.toolbar.prices')}>
             <Segmented value={controls.priceMode} onPick={(priceMode) => set({ priceMode })} options={[

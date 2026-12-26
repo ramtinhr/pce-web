@@ -171,8 +171,6 @@
 .trade-desk .mt-side button { flex: 1; border-radius: 6px; font-size: 14px; }
 .trade-desk .mt-side .active[data-side="buy"] { background: var(--green-soft); }
 .trade-desk .mt-side .active[data-side="sell"] { background: var(--red-soft); }
-.trade-desk .series-chip { border-radius: 8px; font-family: inherit; min-height: 34px; padding: 6px 12px; }
-.trade-desk .series-chip[aria-pressed=true] { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-text); }
 .trade-desk .mt-label-note { color: var(--text-dim); opacity: 1; margin-inline-start: 4px; }
 .trade-desk .mt-mode { padding: 14px; background: var(--rail); }
 .trade-desk .mt-options { border: none; padding: 0; margin-bottom: 18px; }

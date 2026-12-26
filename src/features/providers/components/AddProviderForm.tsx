@@ -31,12 +31,14 @@ export function AddProviderForm({ available, onAdded, onError }: {
     return (
         <Panel title={t('providers.add.title')} hint={t('providers.add.hint')} hidden={available.length === 0}>
             <form className="mt-form" onSubmit={onSubmit}>
+                <fieldset className="exchange-options" disabled={add.isPending}>
+                    <legend>{t('providers.add.venue')}</legend>
+                    {available.map(a => <label key={a.code}>
+                        <input type="radio" name="exchange" value={a.code} checked={code === a.code} onChange={() => setPicked(a.code)} />
+                        <span>{a.name}<small><bdi>{a.code}</bdi></small></span>
+                    </label>)}
+                </fieldset>
                 <div className="mt-row">
-                    <Field id="addCode" label={t('providers.add.venue')}>
-                        <select id="addCode" value={code} onChange={(e) => setPicked(e.target.value)}>
-                            {available.map((a) => <option key={a.code} value={a.code}>{a.name} ({a.code})</option>)}
-                        </select>
-                    </Field>
                     <Field id="addName" label={t('providers.add.name')} className="mt-grow">
                         <input id="addName" type="text" maxLength={100} value={name} onChange={(e) => setName(e.target.value)}
                                placeholder={suggested ? suggested.name : t('providers.add.namePlaceholder')} />

@@ -46,7 +46,7 @@ export default function StatisticsPage() {
     const slice = useStatsSlice(range, symbol, !limitsQuery.isPending);
     const data = useMemo<StatsData>(() => (slice.data ? { loaded: true, ...slice.data } : EMPTY_DATA), [slice.data]);
     const codes = useMemo(() => slice.data && providerCodes(slice.data.history, slice.data.projections), [slice.data]);
-    const toggles = useProviderToggles(codes, slice.dataUpdatedAt);
+    const toggles = useProviderToggles(codes);
     const { enabled } = toggles;
 
     const { showBid, showAsk, priceMode, oppMetric, oppShape, realOnly, deltaMetric } = controls;

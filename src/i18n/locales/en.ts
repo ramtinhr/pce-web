@@ -13,6 +13,13 @@ const locale: LocaleDef = {
     numberLocale: 'en-US',
     dateLocale: 'en-GB',
     strings: {
+        'exchange.all': 'All exchanges',
+        'exchange.search': 'Search exchanges',
+        'exchange.clear': 'Clear selection',
+        'exchange.only': 'Only',
+        'exchange.onlyName': 'Only {name}',
+        'exchange.empty': 'No matching exchanges',
+        'exchange.remove': 'Remove unavailable exchange',
         'p2p.title': 'Payment reviews',
         'p2p.hint': 'Disputed payments and receipts unconfirmed after 30 minutes',
         'p2p.admin_review': 'Needs review',
