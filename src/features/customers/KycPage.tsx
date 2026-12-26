@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useQueryClient } from '@tanstack/react-query';
 import { useI18n } from '../../i18n';
-import { request } from '../../shared/api/client';
+import { apiUrl, request } from '../../shared/api/client';
 import { useLiveQuery } from '../../shared/hooks/useLiveQuery';
 import { confirmDialog, DataTable, Notice, Panel } from '../../shared/ui';
 import './customers.css';
@@ -26,6 +26,7 @@ export default function KycPage() {
     const [reason, setReason] = useState('');
     const [busy, setBusy] = useState(false);
     const [error, setError] = useState('');
+    const [imageLoaded, setImageLoaded] = useState(false);
     const [saved, setSaved] = useState(false);
     const queue = useLiveQuery({
         errorBanner: 'none',
@@ -34,6 +35,7 @@ export default function KycPage() {
     });
 
     function select(row: Review | null) {
+        setImageLoaded(false);
         setSelected(row);
         setError('');
         setSaved(false);
@@ -81,6 +83,12 @@ export default function KycPage() {
                     <Link className="btn" target="_blank" rel="noopener" to={'/customers?id=' + selected.user_id}>{t('customers.profile')} ↗</Link>
                 </div>
                 <strong>{t('customers.kyc')} {selected.target_level} · {format.dateTime(selected.created_at)}</strong>
+                {selected.target_level === 1 && <a target="_blank" rel="noopener noreferrer"
+                    href={apiUrl('/kyc/reviews/' + selected.id + '/document')}>
+                    <img alt={t('kyc.government_id')} style={{ maxWidth: '100%', maxHeight: 420, borderRadius: 12 }}
+                        src={apiUrl('/kyc/reviews/' + selected.id + '/document')}
+                        onLoad={() => setImageLoaded(true)} onError={() => setImageLoaded(false)} />
+                </a>}
                 {selected.checks.map(check => <label key={check} style={{ display: 'flex', flexDirection: 'row', alignItems: 'center', gap: 12 }}>
                     <input type="checkbox" style={{ width: 18, height: 18 }} disabled={busy} checked={checks.includes(check)}
                         onChange={event => setChecks(event.target.checked ? [...checks, check] : checks.filter(value => value !== check))} />
@@ -89,7 +97,7 @@ export default function KycPage() {
                 <label>{t('kyc.reason')}<textarea required maxLength={500} disabled={busy} value={reason} onChange={event => setReason(event.target.value)} /></label>
                 {error && <Notice tone="red">{error}</Notice>}
                 <div className="customer-actions">
-                    <button className="btn primary" disabled={busy || !reason.trim() || !selected.checks.length || checks.length !== selected.checks.length}
+                    <button className="btn primary" disabled={busy || (selected.target_level === 1 && !imageLoaded) || !reason.trim() || !selected.checks.length || checks.length !== selected.checks.length}
                         onClick={() => void decide('approved')}>{t('kyc.approved')}</button>
                     <button className="btn" disabled={busy || !reason.trim()} onClick={() => void decide('rejected')}>{t('kyc.rejected')}</button>
                 </div>
