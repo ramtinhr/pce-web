@@ -1,0 +1,98 @@
+.exchange-picker { min-width: 0; max-width: 100%; }
+.chart-toolbar .exchange-picker { width: 260px; }
+.exchange-trigger {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    width: 100%; padding: 10px 14px; border-radius: 10px;
+    border: 1px solid var(--border); background: var(--surface-2);
+    text-align: start; color: var(--text); font: inherit; cursor: pointer;
+}
+.exchange-trigger:hover:enabled { border-color: var(--accent); }
+.exchange-trigger svg { flex: none; }
+.exchange-caption { display: grid; min-width: 0; gap: 4px; font-size: 13px; overflow-wrap: anywhere; }
+.exchange-caption > span { font-size: 12px; color: var(--text-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+[dir=rtl] .exchange-caption > span { text-align: right; }
+.exchange-picker small { color: var(--amber); }
+.exchange-dialog {
+    margin: auto; width: min(440px, 94vw); max-height: 92dvh; padding: 0;
+    background: var(--surface); color: var(--text); border-radius: 16px;
+    border: 1px solid var(--border); box-shadow: var(--shadow);
+}
+.exchange-dialog::backdrop { background: #070d1d99; backdrop-filter: blur(4px); }
+.exchange-content { display: flex; flex-direction: column; max-height: 90dvh; padding: 20px; gap: 12px; }
+.exchange-content h2 { font-size: 18px; margin: 0; }
+.exchange-content input[type=search] { flex: none; width: 100%; padding: 10px; background: var(--surface-2); color: inherit; border: 1px solid var(--border); border-radius: 8px; font: inherit; }
+.exchange-tools, .exchange-row, .exchange-content footer { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.exchange-tools span { margin-inline-start: auto; font-size: 12px; color: var(--text-dim); }
+.exchange-list { overflow: auto; min-height: 60px; overscroll-behavior: contain; }
+.exchange-row {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface-2);
+    padding-inline: 5px;
+}
+.exchange-row + .exchange-row { margin-top: 7px; }
+.exchange-row:has(:checked) {
+    background: color-mix(in srgb, var(--accent) 10%, var(--surface));
+    border-color: color-mix(in srgb, var(--accent) 48%, var(--border));
+}
+.exchange-row:hover { border-color: var(--accent-text); }
+.exchange-row bdi { font-size: 15px; font-weight: 550; }
+.exchange-row label { display: flex; align-items: center; gap: 9px; flex: 1; min-width: 0; padding: 14px 8px; cursor: pointer; flex-wrap: wrap; overflow-wrap: anywhere; }
+@media (forced-colors: none) {
+    .exchange-row input[type=checkbox], .exchange-options input[type=radio] {
+        appearance: none;
+        display: grid;
+        place-items: center;
+        flex: none;
+        width: 23px;
+        height: 23px;
+        margin: 0;
+        border: 1px solid var(--text-dim);
+        border-radius: 50%;
+        background: var(--surface);
+        color: var(--text-dim);
+        cursor: pointer;
+    }
+    .exchange-row input::before {
+        content: "";
+        width: 11px;
+        height: 11px;
+        background: currentColor;
+        clip-path: polygon(42% 0,58% 0,58% 42%,100% 42%,100% 58%,58% 58%,58% 100%,42% 100%,42% 58%,0 58%,0 42%,42% 42%);
+    }
+    :is(.exchange-row,.exchange-options) input:checked {
+        border-color: transparent;
+        background: linear-gradient(145deg,#647bff,#4055d8);
+        box-shadow: 0 0 0 3px var(--accent-soft);
+        color: white;
+    }
+    .exchange-row input:checked::before {
+        width: 14px;
+        height: 14px;
+        clip-path: polygon(0 51%,12% 39%,38% 65%,87% 14%,100% 27%,38% 89%);
+    }
+    .exchange-options input:checked::before {
+        content: "";
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: white;
+    }
+    :is(.exchange-row,.exchange-options) input:focus-visible {
+        outline: 2px solid var(--accent-text);
+        outline-offset: 3px;
+    }
+}
+.exchange-row i { width: 8px; height: 8px; border-radius: 50%; }
+.exchange-content :is(.exchange-list,.exchange-tools) button { background: none; border: none; color: var(--accent-text); padding: 8px; cursor: pointer; font: 600 13px var(--sans); }
+.exchange-content button:hover { text-decoration: underline; }
+.exchange-content footer { justify-content: flex-end; border-block-start: 1px solid var(--border); padding-top: 14px; }
+.exchange-content footer .btn { flex: 1; min-height: 42px; }
+.exchange-content footer .primary { color: white; background: #4059d4; }
+.exchange-options { border: 0; margin: 0; padding: 0; min-width: 0; display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,170px),1fr)); gap: 8px; }
+.exchange-options legend { margin-bottom: 10px; font-size: 13px; color: var(--text-dim); }
+.exchange-options label { display: flex; align-items: center; gap: 10px; padding: 12px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 9px; cursor: pointer; overflow-wrap: anywhere; }
+.exchange-options label:has(:checked) { background: var(--accent-soft); border-color: var(--accent); }
+.exchange-options input { accent-color: var(--accent); }
+.exchange-options small { display: block; color: var(--text-dim); }
+.mt-venues > span { display: block; font-size: 12px; color: var(--text-dim); margin-bottom: 6px; }

@@ -1,5 +1,6 @@
+import { ExchangePicker } from '../../../shared/ui/ExchangePicker';
 import { useI18n } from '../../../i18n';
-import { cx, providerColor, providerLabel } from '../../../shared/lib';
+import { cx, providerLabel } from '../../../shared/lib';
 import { Field, Panel, Segmented, SelectField } from '../../../shared/ui';
 import type { DeskConfig } from '../api';
 import { baseAsset, fmtQty } from '../format';
@@ -21,34 +22,6 @@ const CANCEL_AFTER: Array<[string, string]> = [
     ['300', 'manual.cancelAfter.5m'],
     ['900', 'manual.cancelAfter.15m'],
 ];
-
-function VenueChips({ ticket, config }: { ticket: OrderTicket; config: DeskConfig | undefined }) {
-    const { t, format } = useI18n();
-    const { venues } = ticket.form;
-    return (
-        <Field label={<>
-            <span>{t('manual.venues')}</span>{' '}
-            <span className="mt-label-note">
-                {venues.size === 0 ? t('manual.venues.all') : t('manual.venues.selected', { count: format.number(venues.size) })}
-            </span>
-        </>}>
-            <div className="series-toggles">
-                <button type="button" className="series-chip" aria-pressed={!venues.size}
-                    onClick={() => ticket.edit({ venues: new Set() })}>{t('common.all')}</button>
-                {(config?.providers || []).map((p) => {
-                    const on = venues.has(p.code);
-                    return (
-                        <button type="button" key={p.code} className="series-chip" aria-pressed={on} onClick={() => ticket.toggleVenue(p.code)}>
-                            <span className="series-swatch" style={{ background: providerColor(p.code) }} />
-                            {providerLabel(p.code)}
-                            {p.order_circuit_state === 'open' && <> <span className="chip circuit-open">{t('manual.venues.ordersPaused')}</span></>}
-                        </button>
-                    );
-                })}
-            </div>
-        </Field>
-    );
-}
 
 /** Why the place button is disabled, or '' when it is not. */
 function useBlockReason(ticket: OrderTicket, config: DeskConfig | undefined, configTried: boolean): string {
@@ -117,7 +90,13 @@ export function OrderForm({ ticket, config }: { ticket: OrderTicket; config: Des
                                  options={(config?.traded_symbols || []).map((s) => ({ value: s, label: s.replace('_', ' / ') }))} />
                 </div>
 
-                <VenueChips ticket={ticket} config={config} />
+                <div className="mt-venues">
+                    <span>{t('manual.venues')}</span>
+                    <ExchangePicker codes={(config?.providers ?? []).map(p => p.code)}
+                        paused={(config?.providers ?? []).filter(p => p.order_circuit_state === 'open').map(p => p.code)}
+                        selection={form.venues.size ? form.venues : null}
+                        onApply={venues => edit({ venues: venues ?? new Set() })} />
+                </div>
 
                 <div className="mt-row">
                     <Field id="priceInput" className="mt-grow"
