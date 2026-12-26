@@ -4,24 +4,6 @@ import { useI18n } from '../../i18n';
 import { Icon } from '../../shared/ui';
 import { NAV } from './nav';
 
-export function WorkspaceNav({ active }: { active: string }) {
-    const { t } = useI18n();
-    const group = NAV.find(g => g.items.some(item => item.href === active));
-    const current = useRef<HTMLAnchorElement>(null);
-    useEffect(() => {
-        current.current?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
-    }, [active, t]);
-    if (!group) return null;
-    return <nav className="workspace-nav" aria-label={t(group.label)}>
-        <div className="workspace-group">{group.icon}{t(group.label)}</div>
-        <div className="workspace-links">
-            {group.items.map(item => <Link key={item.href} to={item.href}
-                ref={item.href === active ? current : undefined}
-                aria-current={item.href === active ? 'location' : undefined}>{t(item.label)}</Link>)}
-        </div>
-    </nav>;
-}
-
 export function PageFinder() {
     const { t } = useI18n();
     const dialog = useRef<HTMLDialogElement>(null);

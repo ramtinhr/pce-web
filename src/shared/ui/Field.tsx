@@ -57,6 +57,8 @@ export function Segmented<V extends string>({ value, options, onPick, role, clas
             {options.map((o) => (
                 <button key={o.value} type="button" className={o.value === value ? 'active' : undefined}
                         {...(dataKey ? { [`data-${dataKey}`]: o.value } : {})}
+                        aria-pressed={role ? undefined : o.value === value}
+                        aria-selected={role ? o.value === value : undefined}
                         role={role === 'tablist' ? 'tab' : undefined} onClick={() => onPick(o.value)}>
                     {o.label}
                 </button>

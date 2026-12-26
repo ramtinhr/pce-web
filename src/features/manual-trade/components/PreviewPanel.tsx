@@ -1,4 +1,5 @@
-import type { ReactNode } from 'react';
+import { ExecutionSettings } from './OrderForm';
+import { useEffect, useRef, type ReactNode } from 'react';
 
 import { useI18n } from '../../../i18n';
 import { DataTable, EmptyState, Panel, type Column } from '../../../shared/ui';
@@ -110,27 +111,45 @@ function PreviewPlan({ plan, request }: { plan: Plan; request: OrderRequest }) {
 }
 
 function NoteView({ note }: { note: PreviewNote }) {
-    const { t, plural, format } = useI18n();
+    const { plural, format } = useI18n();
     switch (note.kind) {
         case 'error': return <EmptyState icon="⚠️" text={note.message} />;
         case 'placed': return <EmptyState icon="✅" text={plural('manual.placed', note.legs, { id: note.id, status: note.status, count: format.number(note.legs) })} />;
-        default: return <EmptyState icon="🧭" text={<span>{t('manual.preview.prompt')}</span>} />;
+        default: return null;
     }
 }
 
-export function PreviewPanel({ ticket }: { ticket: OrderTicket }) {
+export function PreviewPanel({ ticket, children }: { ticket: OrderTicket; children: ReactNode }) {
     const { t, format } = useI18n();
-    const { preview, fresh, changed } = ticket;
+    const { preview, fresh, changed, form } = ticket;
     const age = preview
         ? t(fresh ? 'manual.preview.age' : 'manual.preview.ageStale', { seconds: format.number(ticket.previewAge) })
         : changed ? t('manual.preview.changed') : '';
-    const stale = preview ? !fresh : changed;
+    const stale = preview && !fresh;
+    const route = useRef<HTMLDivElement>(null);
+    useEffect(() => {
+        if (preview) route.current?.focus();
+    }, [preview]);
 
     return (
-        <Panel title={t('manual.preview.title')} hint={age}>
-            <div className={stale ? 'mt-stale' : undefined}>
-                {preview ? <PreviewPlan plan={preview.plan} request={preview.request} /> : <NoteView note={ticket.note} />}
-            </div>
-        </Panel>
+        <>
+            <Panel title={t('manual.settings')} hint={preview ? undefined : age}>
+                <dl className="ticket-summary">
+                    <div><dt>{t('manual.pair')}</dt><dd><bdi>{form.symbol.replace('_', ' / ') || '—'}</bdi></dd></div>
+                    <div><dt>{t('manual.side')}</dt><dd className={`side-${form.side}`}>{t(`manual.side.${form.side}`)}</dd></div>
+                    <div><dt>{t('manual.price')}</dt><dd><bdi>{form.price ? `${form.price} IRT` : t('manual.price.placeholder')}</bdi></dd></div>
+                    <div><dt>{t('manual.volume')}</dt><dd><bdi>{form.qty ? `${form.qty} ${baseAsset(form.symbol)}` : form.price ? t('manual.orders.allAtPrice') : '—'}</bdi></dd></div>
+                </dl>
+                <ExecutionSettings ticket={ticket} />
+                {!preview && <NoteView note={ticket.note} />}
+                {!preview && children}
+            </Panel>
+            {preview && <Panel className="desk-route" title={t('manual.preview.title')} hint={age}>
+                <div ref={route} tabIndex={-1} aria-label={t('manual.preview.title')} role="region" className={stale ? 'mt-stale' : undefined}>
+                    <PreviewPlan plan={preview.plan} request={preview.request} />
+                </div>
+                {children}
+            </Panel>}
+        </>
     );
 }

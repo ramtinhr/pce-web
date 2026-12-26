@@ -1,3 +1,4 @@
+import { useI18n } from '../../i18n';
 import { useState } from 'react';
 import { request } from '../../shared/api';
 import { useLiveQuery } from '../../shared/hooks';
@@ -7,6 +8,7 @@ interface Payment {
     receipt: string; receipt_reference: string; status: string; revision: string; review_reason: string | null;
 }
 export function P2PReviews() {
+    const { t } = useI18n();
     const [status, setStatus] = useState('admin_review');
     const [reasons, setReasons] = useState<Record<string,string>>({});
     const [busy, setBusy] = useState(false);
@@ -16,28 +18,57 @@ export function P2PReviews() {
         if (busy) return;
         setBusy(true); setError('');
         try {
-            if (!await confirmDialog({title: 'بررسی پرداخت همتا به همتا', tone:'warning', message: decision === 'settled' ? 'واریز بانکی بررسی شده است؟ مبلغ مسدودشده به ولت پرداخت‌کننده منتقل خواهد شد.' : 'پرداخت رد و موجودی مسدودشده به درخواست‌کننده برگردانده شود؟', confirmLabel:'تأیید تصمیم'})) return;
+            if (!await confirmDialog({
+                title: t('p2p.title'),
+                tone: decision === 'settled' ? 'warning' : 'danger',
+                message: <>
+                    <p><bdi>{p.amount} IRT</bdi> · <bdi>{p.id}</bdi></p>
+                    <p>{t(decision === 'settled' ? 'p2p.approvePrompt' : 'p2p.rejectPrompt')}</p>
+                </>,
+                confirmLabel: t(decision === 'settled' ? 'p2p.approve' : 'p2p.reject'),
+            })) return;
             await request(`/p2p/payments/${encodeURIComponent(p.id)}/review`, {method:'POST',headers:{'x-marketbot-intent':'p2p-review'},body:{decision,reason:reasons[p.id],revision:p.revision}});
             await query.refetch();
         } catch(e) { setError((e as Error).message); }
         finally { setBusy(false); }
     }
-    return <Panel title="بررسی همتا به همتا" hint="فیش‌های تأییدنشده پس از ۳۰ دقیقه و موارد اختلاف" count={query.data?.payments.length ?? 0}>
-        <div className="filters"><label>وضعیت <select value={status} disabled={busy} onChange={e=>setStatus(e.target.value)}>
-            <option value="admin_review">نیازمند بررسی ادمین</option><option value="awaiting_confirmation">در انتظار دریافت‌کننده</option><option value="settled">تسویه‌شده</option><option value="rejected">ردشده</option>
-        </select></label><button className="btn" disabled={busy} onClick={()=>void query.refetch()}>بازخوانی</button></div>
+    return <Panel title={t('p2p.title')} hint={t('p2p.hint')} count={query.data?.payments.length}>
+        <div className="filters">
+            <label>{t('common.status')}
+                <select value={status} disabled={busy} onChange={e => { setError(''); setStatus(e.target.value); }}>
+                    {['admin_review', 'awaiting_confirmation', 'settled', 'rejected'].map(value =>
+                        <option key={value} value={value}>{t(`p2p.${value}`)}</option>)}
+                </select>
+            </label>
+            <button className="btn" disabled={busy || query.isFetching} onClick={() => void query.refetch()}>{t('common.refresh')}</button>
+        </div>
         {(error || query.isError) && <Notice tone="red">{error || query.error?.message}</Notice>}
-        {query.data?.payments.map(p=><article key={p.id} className="ab-quote" dir="rtl" style={{padding:16,borderBottom:'1px solid var(--border)'}}>
-            <strong>{Number(p.amount).toLocaleString('fa-IR')} تومان</strong>
-            <p dir="ltr">{p.id}</p><p>پرداخت‌کننده: <span dir="ltr">{p.payer_id}</span></p><p>دریافت‌کننده: <span dir="ltr">{p.receiver_id}</span></p>
-            <p>{p.description}</p><p>شماره پیگیری: {p.receipt_reference}</p>
-            <details><summary>مشاهده فیش</summary><a href={p.receipt} target="_blank" rel="noreferrer"><img src={p.receipt} alt="فیش واریز" style={{maxWidth:'100%',maxHeight:400}} /></a></details>
-            {p.review_reason && <p>{p.review_reason}</p>}
-            {p.status==='admin_review' && <fieldset disabled={busy} style={{border:0,padding:0}}>
-                <label>دلیل تصمیم<input maxLength={1000} value={reasons[p.id] || ''} onChange={e=>setReasons({...reasons,[p.id]:e.target.value})} /></label>
-                <div className="mt-row"><button className="btn primary" disabled={!reasons[p.id]?.trim()} onClick={()=>void review(p,'settled')}>تأیید و شارژ ولت پرداخت‌کننده</button>
-                <button className="btn mt-danger" disabled={!reasons[p.id]?.trim()} onClick={()=>void review(p,'rejected')}>رد و بازگشت موجودی درخواست‌کننده</button></div>
-            </fieldset>}
-        </article>)}
+        {query.isPending && <div className="skeleton">{t('status.loading')}</div>}
+        {query.isSuccess && !query.data.payments.length && <div className="empty-state">{t('ops.empty')}</div>}
+        <div className="payment-reviews">
+            {query.data?.payments.map(p => <article key={p.id}>
+                <header><strong><bdi>{p.amount} IRT</bdi></strong><bdi>{p.id}</bdi></header>
+                <dl>
+                    <div><dt>{t('p2p.payer')}</dt><dd><bdi>{p.payer_id}</bdi></dd></div>
+                    <div><dt>{t('p2p.receiver')}</dt><dd><bdi>{p.receiver_id}</bdi></dd></div>
+                    <div><dt>{t('p2p.reference')}</dt><dd><bdi>{p.receipt_reference || '—'}</bdi></dd></div>
+                </dl>
+                {p.description && <p dir="auto">{p.description}</p>}
+                {p.receipt && <details>
+                    <summary>{t('p2p.receipt')}</summary>
+                    <a href={p.receipt} target="_blank" rel="noreferrer"><img loading="lazy" src={p.receipt} alt={t('p2p.receipt')} /></a>
+                </details>}
+                {p.review_reason && <p dir="auto">{p.review_reason}</p>}
+                {p.status === 'admin_review' && <fieldset disabled={busy || query.isError} className="filter-field">
+                    <label htmlFor={`reason-${p.id}`}>{t('p2p.reason')}</label>
+                    <textarea id={`reason-${p.id}`} maxLength={1000} value={reasons[p.id] || ''}
+                        onChange={e => setReasons({ ...reasons, [p.id]: e.target.value })} />
+                    <div className="mt-row">
+                        <button className="btn primary" disabled={!reasons[p.id]?.trim()} onClick={() => void review(p,'settled')}>{t('p2p.approve')}</button>
+                        <button className="btn mt-danger" disabled={!reasons[p.id]?.trim()} onClick={() => void review(p,'rejected')}>{t('p2p.reject')}</button>
+                    </div>
+                </fieldset>}
+            </article>)}
+        </div>
     </Panel>;
 }

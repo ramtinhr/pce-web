@@ -30,7 +30,7 @@ export function Topbar({ page }: { page: PageMeta }) {
             <div className="topbar-right">
                 <PageFinder />
                 {topbarRight}
-                {page.link && <PageShortcut link={page.link} />}
+                {page.nav && page.link && <PageShortcut link={page.link} />}
                 <LivePill fallback={page.status} />
             </div>
         </div>
