@@ -7,6 +7,7 @@ import { DataTable, Field, Notice, Panel } from '../../shared/ui';
 import '../customers/customers.css';
 
 type Row = Record<string, string | null>;
+const emptyFilters = { user_id: '', status: '', asset: '' };
 const columns: Record<string, string[]> = {
     'bank-accounts': ['created_at', 'user_id', 'label', 'holder_name', 'iban'],
     deposits: ['created_at', 'user_id', 'asset', 'network', 'amount', 'status', 'tx_id'],
@@ -16,7 +17,7 @@ const columns: Record<string, string[]> = {
 };
 export default function OperationsRecordsPage({ resource }: { resource: string }) {
     const { t, format } = useI18n();
-    const [draft, setDraft] = useState({ user_id: '', status: '', asset: '' });
+    const [draft, setDraft] = useState(emptyFilters);
     const [filters, setFilters] = useState(draft);
     const [offset, setOffset] = useState(0);
     const query = useQuery({
@@ -25,18 +26,25 @@ export default function OperationsRecordsPage({ resource }: { resource: string }
     });
     const fields = resource === 'bank-accounts' ? ['user_id'] : resource === 'payments' ? ['user_id', 'status'] : ['user_id', 'status', 'asset'];
     return <Panel title={t(`ops.${resource}`)} hint={t('ops.readOnly')}>
-        <form className="customer-toolbar tw:gap-4" onSubmit={e => { e.preventDefault(); setFilters({ ...draft }); setOffset(0); }}>
+        <form className="customer-toolbar tw:gap-4" onSubmit={e => { e.preventDefault(); setFilters({ user_id: draft.user_id.trim(), status: draft.status.trim(), asset: draft.asset.trim() }); setOffset(0); }}>
             {fields.map(key => <Field key={key} id={`ops-${resource}-${key}`} label={t(key === 'user_id' ? 'ops.user' : key === 'status' ? 'ops.status' : 'ops.asset')}>
                 <input id={`ops-${resource}-${key}`} dir="ltr" autoComplete="off" value={draft[key as keyof typeof draft]} maxLength={128} onChange={e => setDraft({ ...draft, [key]: e.target.value })} />
             </Field>)}
             <button className="btn primary" type="submit">{t('common.apply')}</button>
+            <button className="btn" type="button" onClick={() => {
+                setDraft(emptyFilters);
+                setFilters(emptyFilters);
+                setOffset(0);
+            }}>{t('common.reset')}</button>
             <button className="btn" type="button" disabled={query.isFetching} onClick={() => void query.refetch()}>{t('common.refresh')}</button>
         </form>
-        {query.error ? <Notice tone="red">{query.error.message}</Notice> : <DataTable rows={query.data?.records} rowKey={r => String(r.id)} loading={t('customers.loading')} empty={{ text: t('ops.empty') }} columns={[
-            ...columns[resource].map(key => ({ key, header: t(`ops.field.${key}`), cell: (r: Row) => <bdi>{key.endsWith('_at') ? format.dateTime(r[key] || '') : r[key] ?? '—'}</bdi> })),
+        {query.error ? <Notice tone="red">{query.error.message}</Notice> : <DataTable className="operations-table" rows={query.data?.records} rowKey={r => String(r.id)} loading={t('customers.loading')} empty={{ text: t('ops.empty') }} columns={[
+            ...columns[resource].map(key => ({ key, header: t(`ops.field.${key}`), className: ['tx_id', 'iban', 'provider_ref', 'reason'].includes(key) ? 'record-value' : undefined,
+                cell: (r: Row) => key === 'status' ? <span className="customer-status">{r[key] ?? '—'}</span> : <bdi>{key.endsWith('_at') ? format.dateTime(r[key] || '') : r[key] ?? '—'}</bdi> })),
             { key: 'customer', header: '', cell: (r: Row) => r.user_id && <Link className="btn" to={`/customers?id=${encodeURIComponent(r.user_id)}`}>{t('ops.openCustomer')}</Link> },
         ]} />}
         <div className="customer-pagination">
+            {!!query.data?.records.length && <span aria-live="polite">{t('ops.pageRows')} <bdi dir="ltr">{offset + 1}–{offset + query.data.records.length}</bdi></span>}
             <button className="btn" disabled={offset === 0 || query.isFetching} onClick={() => setOffset(Math.max(0, offset - 50))}>{t('customers.previous')}</button>
             <button className="btn" disabled={query.data?.next_offset == null || query.isFetching || query.isError} onClick={() => setOffset(query.data!.next_offset!)}>{t('customers.next')}</button>
         </div>

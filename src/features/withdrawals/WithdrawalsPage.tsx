@@ -1,3 +1,4 @@
+import { useSearchParams } from 'react-router-dom';
 import { CryptoWithdrawals } from './CryptoWithdrawals';
 import { useRef, useState, type FormEvent } from 'react';
 import { msg, renderMessage, useI18n, type Message } from '../../i18n';
@@ -89,6 +90,19 @@ function ReviewForm({ selection: { row, action }, networks, onClose, onDone }: {
 }
 
 export default function WithdrawalsPage() {
+    const { t } = useI18n();
+    const [params, setParams] = useSearchParams();
+    const crypto = params.get('queue') !== 'standard';
+    return <>
+        <nav className="queue-switch" aria-label={t('withdrawals.title')}>
+            <button aria-pressed={crypto} onClick={() => setParams({ queue: 'crypto' })}>{t('crypto.title')}</button>
+            <button aria-pressed={!crypto} onClick={() => setParams({ queue: 'standard' })}>{t('withdrawals.standard')}</button>
+        </nav>
+        {crypto ? <CryptoWithdrawals /> : <StandardWithdrawals />}
+    </>;
+}
+
+function StandardWithdrawals() {
     const { t, format } = useI18n();
     const list = useListControls(() => ({ status: 'pending', q: '' }));
     const query = useWithdrawals(list.applied.status, list.applied.q, list.view.page);
@@ -112,7 +126,7 @@ export default function WithdrawalsPage() {
         </div> },
     ];
     return <>
-            <CryptoWithdrawals />
+
         {notice && <Notice tone="green">{renderMessage(notice)}</Notice>}
         {selection && <ReviewForm key={`${selection.row.id}:${selection.action}`} selection={selection} networks={query.data?.networks ?? {}}
             onClose={() => setSelection(null)} onDone={message => { setSelection(null); setNotice(message); list.setPage(1); }} />}

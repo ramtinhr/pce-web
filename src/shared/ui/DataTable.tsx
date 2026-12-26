@@ -31,9 +31,12 @@ function HeaderCell({ column, sort }: { column: HeaderSpec; sort?: TableSort }) 
     }
     const active = sort.view.sort === column.key;
     return (
-        <th className={cx('sortable', column.headerClassName)} title={column.headerTitle} onClick={() => sort.onSort(column.key)}>
-            {column.header}
-            {active && <span className="sort-caret">{sort.view.dir === 'asc' ? '▲' : '▼'}</span>}
+        <th className={cx('sortable', column.headerClassName)} title={column.headerTitle}
+            aria-sort={active ? (sort.view.dir === 'asc' ? 'ascending' : 'descending') : 'none'}>
+            <button type="button" className="column-sort" onClick={() => sort.onSort(column.key)}>
+                {column.header}
+                <span aria-hidden="true" className="sort-caret">{active ? (sort.view.dir === 'asc' ? '▲' : '▼') : '↕'}</span>
+            </button>
         </th>
     );
 }
@@ -83,7 +86,7 @@ export function DataTable<T>({ columns, rows, rowKey, loading, empty, className,
                     ) : rows.map((row, i) => (
                         <tr key={rowKey(row, i)} className={rowClassName?.(row)} onClick={onRowClick && (() => onRowClick(row))}>
                             {columns.map((c) => (
-                                <td key={c.key} className={typeof c.className === 'function' ? c.className(row) : c.className}>
+                                <td key={c.key} data-label={typeof c.header === "string" ? c.header : undefined} className={typeof c.className === 'function' ? c.className(row) : c.className}>
                                     {c.cell(row, i)}
                                 </td>
                             ))}
