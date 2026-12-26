@@ -33,6 +33,7 @@ const Policy = lazy(() => import('../features/customers/PolicyPage'));
 const Kyc = lazy(() => import('../features/customers/KycPage'));
 const Referrals = lazy(() => import('../features/referrals/ReferralsPage'));
 const Customers = lazy(() => import('../features/customers/CustomersPage'));
+const SecuritySettings = lazy(() => import('../features/auth/SecuritySettings'));
 const Admins = lazy(() => import('../features/admins/AdminsPage'));
 
 export default function App() {
@@ -72,6 +73,7 @@ export default function App() {
                             <Route path="account-policy" element={<Policy />} />
                             <Route path="kyc" element={<Kyc />} />
                             <Route path="referrals" element={<Referrals />} />
+                            <Route path="settings" element={<SecuritySettings />} />
                             <Route path="admins" element={<Admins />} />
                             <Route path="*" element={<Navigate to={HOME_PATH} replace />} />
                         </Route>

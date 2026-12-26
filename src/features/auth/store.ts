@@ -15,18 +15,20 @@ export type AuthStatus =
 
 export type LoginResult =
     | { ok: true }
-    | { ok: false; reason: 'invalid' | 'throttled' | 'unreachable' | 'other'; retryAfter?: number; message?: string };
+    | { ok: false; reason: 'factor' | 'invalid' | 'throttled' | 'unreachable' | 'other'; retryAfter?: number; message?: string };
 
 interface AuthState {
     session: AuthStatus;
     /** Asks the API who the cookie belongs to; once per page load. */
     restore: () => Promise<void>;
-    login: (username: string, password: string) => Promise<LoginResult>;
+    login: (username: string, password: string, code?: string) => Promise<LoginResult>;
     logout: () => Promise<void>;
 }
 
 function loginFailure(err: unknown): LoginResult {
     if (!(err instanceof ApiError) || err.status >= 500) return { ok: false, reason: 'unreachable' };
+    if (err.data.code === 'authenticator_required' || err.data.code === 'authenticator_invalid')
+        return { ok: false, reason: 'factor', message: String(err.data.code) };
     if (err.status === 401) return { ok: false, reason: 'invalid' };
     if (err.status === 429) return { ok: false, reason: 'throttled', retryAfter: Number(err.data.retry_after) || undefined };
     return { ok: false, reason: 'other', message: typeof err.data.error === 'string' ? err.data.error : undefined };
@@ -44,9 +46,9 @@ export const useAuthStore = create<AuthState>()((set) => ({
         return restoring;
     },
 
-    login: async (username, password) => {
+    login: async (username, password, code) => {
         try {
-            const admin = await authApi.login(username, password);
+            const admin = await authApi.login(username, password, code);
             set({ session: { status: 'signedIn', admin } });
             return { ok: true };
         } catch (err) {

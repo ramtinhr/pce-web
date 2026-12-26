@@ -1,5 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
+import type { PageInfo } from '../../shared/ui';
 import { request } from '../../shared/api';
 import { useLiveQuery } from '../../shared/hooks';
 import { registerProviders } from '../../shared/lib';
@@ -125,7 +126,8 @@ export const manualApi = {
     config: (signal?: AbortSignal) => request<DeskConfig>('/manual-orders/config', { signal }),
     quote: (req: OrderRequest) => request<Plan>('/manual-orders/quote', { method: 'POST', body: req }),
     place: (body: PlaceBody) => request<PlaceResult>('/manual-orders', { method: 'POST', body, headers: INTENT }),
-    orders: (status: string, signal?: AbortSignal) => request<{ orders: ManualOrder[] }>('/manual-orders', { params: { status }, signal }),
+    orders: (status: string, page: number, signal?: AbortSignal) =>
+        request<PageInfo & { orders: ManualOrder[] }>('/manual-orders', { params: { status, page, page_size: 10 }, signal }),
     cancel: (orderId: string, legId?: string) =>
         request<unknown>(`/manual-orders/${encodeURIComponent(orderId)}/cancel`, { method: 'POST', body: legId ? { leg_id: legId } : {}, headers: INTENT }),
 };
@@ -148,16 +150,16 @@ export function useDeskConfig() {
 
 const ORDERS_KEY = ['manual', 'orders'] as const;
 
-export function useManualOrders(status: string) {
+export function useManualOrders(status: string, page: number) {
     return useLiveQuery({
-        queryKey: [...ORDERS_KEY, status],
+        queryKey: [...ORDERS_KEY, status, page],
         queryFn: async ({ signal }) => {
-            const { orders = [] } = await manualApi.orders(status, signal);
-            registerProviders(orders.flatMap((o) => o.legs.map((l) => l.provider)));
-            return orders;
+            const result = await manualApi.orders(status, page, signal);
+            registerProviders(result.orders.flatMap((o) => o.legs.map((l) => l.provider)));
+            return result;
         },
         // Fast while something is working on a book, slow otherwise.
-        refetchInterval: (query) => (query.state.data?.some(isLive) ? 4000 : 15000),
+        refetchInterval: (query) => (query.state.data?.orders.some(isLive) ? 4000 : 15000),
         errorBanner: 'none',
     });
 }
