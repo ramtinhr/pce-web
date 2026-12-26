@@ -7,6 +7,7 @@ import { request } from '../../shared/api/client';
 import { confirmDialog, Notice, Panel } from '../../shared/ui';
 import { customerApi, userPath } from './api';
 import { ProfileForm, WalletTools, BankAccounts } from './CustomerForms';
+import { UserTier } from './PolicyPage';
 import { CustomerHistory } from './CustomerHistory';
 import { SecuredWalletTools } from './SecuredWalletTools';
 
@@ -54,6 +55,7 @@ export function CustomerDetail({id}:{id:string}) {
             </Panel><Notice>{t('customers.integrityHint')}</Notice></div>
         </div>}
         {tab==='wallets' && <>
+            <UserTier id={id} busy={busy} run={run}/>
             <WalletTools id={id} user={u} wallets={detail.data.wallets} busy={busy} run={run}/>
             <SecuredWalletTools id={id} busy={busy} run={run}/>
         </>}
