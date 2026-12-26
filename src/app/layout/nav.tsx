@@ -52,7 +52,7 @@ export const NAV: NavGroup[] = [
     {
         label: 'ops.customers',
         icon: customers,
-        items: [item('/customers', 'customers.title'), item('/referrals', 'referrals.title'), item('/bank-accounts', 'ops.bank-accounts')],
+        items: [item('/customers', 'customers.title'), item('/kyc', 'kyc.title'), item('/referrals', 'referrals.title'), item('/bank-accounts', 'ops.bank-accounts')],
     },
     {
         label: 'ops.money',
@@ -100,6 +100,7 @@ export const PAGES: Record<string, PageMeta> = {
     '/providers': { title: 'page.providers.title', subtitle: 'page.providers.sub', docTitle: 'providers.docTitle', link: { href: '/dashboard', label: 'nav.overview' } },
     '/provider-edit': { title: 'page.providerEdit.title', subtitle: 'page.providerEdit.sub', docTitle: 'providerEdit.docTitle', link: { href: '/providers', label: 'nav.providers' }, nav: '/providers' },
     '/withdrawals': { title: 'withdrawals.title', subtitle: 'withdrawals.subtitle', docTitle: 'withdrawals.docTitle', status: 'status.loading' },
+    '/kyc': { title: 'kyc.title', subtitle: 'kyc.subtitle', docTitle: 'kyc.title' },
     '/referrals': { title: 'referrals.title', subtitle: 'referrals.subtitle', docTitle: 'referrals.title' },
     '/customers': { title: 'customers.title', subtitle: 'customers.subtitle', docTitle: 'customers.title' },
     '/admins': { title: 'page.admins.title', subtitle: 'page.admins.sub', docTitle: 'admins.docTitle', status: 'status.loading' },

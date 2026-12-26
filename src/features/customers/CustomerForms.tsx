@@ -10,14 +10,12 @@ const profileFields = ['display_name','first_name','last_name','email','phone','
 export function ProfileForm({user,busy,run}:Actions & {user:Customer}) {
     const {t}=useI18n();
     const [values,setValues]=useState(()=>Object.fromEntries(profileFields.map(f=>[f,user[f] || ''])));
-    const [kyc,setKyc]=useState(user.kyc_level);
     const changes:Record<string,string|number|null>=Object.fromEntries(profileFields.filter(f=>values[f] !== (user[f] || '')).map(f=>[f,values[f] || null]));
-    if(kyc!==user.kyc_level) changes.kyc_level=kyc;
     async function save(e:FormEvent) {
         e.preventDefault();
         if(await confirmDialog({title:t('customers.saveProfile'),message:<><p>{user.display_name}</p>{Object.entries(changes).map(([key,value])=><p key={key}>{t(`customers.${key}`)}: <bdi>{String(user[key as keyof Customer] ?? '—')}</bdi> → <bdi>{String(value ?? '—')}</bdi></p>)}</>,confirmLabel:t('customers.confirm')})) await run(()=>request(userPath(user.id),{method:'PATCH',body:changes}));
     }
-    return <form className="customer-form" onSubmit={save}><fieldset disabled={busy || user.status==='closed'} className="customer-field-grid">{profileFields.map(f=><label key={f} className={f==='note'?'customer-span':''}>{t(`customers.${f}`)}{f==='note'?<textarea value={values[f]} maxLength={2000} onChange={e=>setValues({...values,[f]:e.target.value})}/>:<input type={f==='email'?'email':f==='birth_date'?'date':'text'} dir={['phone','national_id','email'].includes(f)?'ltr':undefined} required={f==='display_name'} maxLength={f==='email'?254:f==='phone'||f==='national_id'?32:100} value={values[f]} onChange={e=>setValues({...values,[f]:e.target.value})}/>}</label>)}<label>{t('customers.kyc')}<select value={kyc} onChange={e=>setKyc(Number(e.target.value))}>{[0,1,2,3].map(n=><option key={n}>{n}</option>)}</select></label><div className="customer-span"><button className="btn primary" disabled={!Object.keys(changes).length}>{t(busy?'customers.saving':'customers.saveProfile')}</button></div></fieldset></form>;
+    return <form className="customer-form" onSubmit={save}><fieldset disabled={busy || user.status==='closed'} className="customer-field-grid">{profileFields.map(f=><label key={f} className={f==='note'?'customer-span':''}>{t(`customers.${f}`)}{f==='note'?<textarea value={values[f]} maxLength={2000} onChange={e=>setValues({...values,[f]:e.target.value})}/>:<input type={f==='email'?'email':f==='birth_date'?'date':'text'} dir={['phone','national_id','email'].includes(f)?'ltr':undefined} required={f==='display_name'} maxLength={f==='email'?254:f==='phone'||f==='national_id'?32:100} value={values[f]} onChange={e=>setValues({...values,[f]:e.target.value})}/>}</label>)}<div className="customer-span"><button className="btn primary" disabled={!Object.keys(changes).length}>{t(busy?'customers.saving':'customers.saveProfile')}</button></div></fieldset></form>;
 }
 
 export function WalletTools({id,user,wallets,busy,run}:Actions & {id:string;user:Customer;wallets:Wallet[]}) {
