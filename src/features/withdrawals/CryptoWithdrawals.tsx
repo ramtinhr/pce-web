@@ -36,7 +36,7 @@ function CryptoReview({ selection: { row, action }, onClose, onDone }: { selecti
         <p>{t(`crypto.explain.${action}`)}</p><p dir="ltr">{row.amount} {row.asset} · {row.network}</p><p dir="ltr" className="withdrawal-details">{row.destination}</p>
         <fieldset disabled={busy} className="withdrawal-fields">
             {action === 'paid' && <Field id="crypto-payout-id" label={t('crypto.txId')}><input id="crypto-payout-id" required dir="ltr" autoComplete="off" spellCheck={false} value={txId} onChange={e => setTxId(e.target.value)} /></Field>}
-            <Field id="crypto-review-reason" label={t('withdrawals.reason')}><input id="crypto-review-reason" required maxLength={1000} value={reason} onChange={e => setReason(e.target.value)} /></Field>
+            <Field id="crypto-review-reason" label={t('withdrawals.reason')}><input id="crypto-review-reason" autoFocus required maxLength={1000} value={reason} onChange={e => setReason(e.target.value)} /></Field>
             <div className="mt-row"><button className="btn primary" disabled={!reason.trim() || (action === 'paid' && !txId.trim())}>{busy ? t('crypto.verifying') : t(`withdrawals.action.${action}`)}</button><button className="btn" type="button" onClick={onClose}>{t('common.cancel')}</button></div>
         </fieldset>{error && <Notice tone="red">{error}</Notice>}
     </form></Panel>;

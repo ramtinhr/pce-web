@@ -1,3 +1,4 @@
+import { WorkspaceNav } from './WorkspaceNav';
 import { useEffect, useLayoutEffect } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 
@@ -32,6 +33,7 @@ export default function Layout() {
             <div className="main">
                 <Topbar page={page} />
                 <div className="container">
+                    <WorkspaceNav active={page.nav || path} />
                     <div className="content-body">
                         <ErrorBanner />
                         {/* Keyed by path so each page mounts fresh, like a page load. */}

@@ -34,6 +34,10 @@ const locale: LocaleDef = {
     // falling through to DejaVu Sans Mono, which does not shape them.
     monoFont: "'SF Mono', 'Cascadia Code', Consolas, 'Roboto Mono', 'Vazirmatn', 'Noto Sans Arabic', monospace",
     strings: {
+        'shell.find': 'جستجوی صفحه',
+        'shell.noPages': 'صفحه‌ای پیدا نشد',
+        'withdrawals.standard': 'درخواست‌های عادی',
+        'ops.pageRows': 'ردیف‌های این صفحه',
         'ops.field.created_at': 'زمان ایجاد',
         'ops.field.user_id': 'شناسه کاربر',
         'ops.field.label': 'بانک / عنوان',
@@ -137,6 +141,9 @@ const locale: LocaleDef = {
         "securedCredit.close": "بستن قرارداد و آزادسازی وثیقه",
         "securedCredit.approveDetail": "پیش از تأیید، بررسی کنید که ارزش وثیقه پیشنهادی مبلغ اعتبار را پوشش دهد.",
         "securedCredit.closeDetail": "با بستن قرارداد، سقف اعتبار حذف و وثیقه قفل‌شده آزاد می‌شود.",
+        "policy.auto": "خودکار بر اساس حجم معاملات",
+        "policy.threshold": "حداقل حجم معاملات ۳۰ روزه (تومان)",
+        "policy.thresholdHint": "حجم معاملات انجام‌شده در بازار نقدی و حراج. برای تخصیص دستی خالی بگذارید.",
         "policy.title": "سقف‌ها و کارمزدها",
         "policy.subtitle": "دسترسی‌ها و سقف‌های مالی حساب",
         "policy.group": "گروه کارمزد ویژه",

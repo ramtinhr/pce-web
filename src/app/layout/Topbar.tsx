@@ -1,3 +1,4 @@
+import { PageFinder } from './WorkspaceNav';
 import { Link } from 'react-router-dom';
 
 import { format, renderMessage, t, useI18n } from '../../i18n';
@@ -27,9 +28,10 @@ export function Topbar({ page }: { page: PageMeta }) {
                 </div>
             </div>
             <div className="topbar-right">
+                <PageFinder />
                 {topbarRight}
                 {page.link && <PageShortcut link={page.link} />}
-                <LivePill fallback={page.status || 'status.connecting'} />
+                <LivePill fallback={page.status} />
             </div>
         </div>
     );
@@ -48,14 +50,15 @@ function PageShortcut({ link }: { link: NonNullable<PageMeta['link']> }) {
     );
 }
 
-function LivePill({ fallback }: { fallback: string }) {
+function LivePill({ fallback }: { fallback?: string }) {
     useI18n();
     const pill = usePageStatusStore((s) => s.pill);
+    if (!fallback && pill.kind === "default") return;
     const healthy = pill.kind === 'lost' ? false : pill.kind === 'text' ? pill.healthy : true;
     return (
         <div className="live-pill">
             <span className={cx('status-dot', !healthy && 'error')} />
-            <span>{pillText(pill, fallback)}</span>
+            <span>{pillText(pill, fallback ?? "")}</span>
         </div>
     );
 }

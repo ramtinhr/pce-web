@@ -13,9 +13,11 @@ import { SecuredWalletTools } from './SecuredWalletTools';
 
 export function CustomerDetail({id}:{id:string}) {
     const {t,format} = useI18n();
-    const [params] = useSearchParams();
-    const back = new URLSearchParams(params); back.delete('id');
-    const [tab,setTab] = useState('overview');
+    const [params,setParams] = useSearchParams();
+    const back = new URLSearchParams(params); back.delete('id'); back.delete('tab');
+    const sections = ['overview','wallets','banks','activity','audit'];
+    const requested = params.get('tab') || '';
+    const tab = sections.includes(requested) ? requested : 'overview';
     const [notice,setNotice] = useState<{text:string;error:boolean}|null>(null);
     const [busy,setBusy] = useState(false);
     const cache = useQueryClient();
@@ -42,7 +44,7 @@ export function CustomerDetail({id}:{id:string}) {
             <button className="btn" disabled={busy || detail.isFetching} onClick={()=>void cache.invalidateQueries({queryKey:['customer',id]})}>{t('customers.refresh')}</button>
         </section>
         {notice && <Notice tone={notice.error?'red':'green'}>{notice.text}</Notice>}
-        <nav className="customer-tabs" aria-label={t('customers.sections')}>{['overview','wallets','banks','activity','audit'].map(s=><button key={s} className={tab===s?'active':''} aria-current={tab===s?'page':undefined} onClick={()=>{setTab(s);setNotice(null);}}>{t(`customers.${s}`)}</button>)}</nav>
+        <nav className="customer-tabs" aria-label={t('customers.sections')}>{sections.map(s=><button key={s} className={tab===s?'active':''} aria-current={tab===s?'page':undefined} disabled={busy} onClick={()=>{setParams(p => { p.set("tab",s); return p; });setNotice(null);}}>{t(`customers.${s}`)}</button>)}</nav>
         {tab==='overview' && <div className="customer-detail-grid">
             <Panel title={t('customers.profile')} hint={t('customers.profileHint')}><ProfileForm key={u.updated_at} user={u} busy={busy} run={run}/></Panel>
             <div><Panel title={t('customers.accountControl')}>

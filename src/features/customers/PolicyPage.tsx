@@ -6,7 +6,7 @@ import { useI18n } from '../../i18n';
 import { confirmDialog, Notice, Panel } from '../../shared/ui';
 import './customers.css';
 
-type Group = { code: string; maker_fee_bps: number; taker_fee_bps: number };
+type Group = { threshold_irt: string | null; code: string; maker_fee_bps: number; taker_fee_bps: number };
 type Rule = {
     scope: string; tier: string; operation: string; asset: string; enabled: boolean;
     per_transaction: string | null; daily: string | null; monthly: string | null; fee_bps: number | null;
@@ -22,18 +22,20 @@ export function UserTier({ id, busy, run }: {
     const { t } = useI18n();
     const groups = useGroups();
     const policy = useLiveQuery({ queryKey: ['customer', id, 'policy'], queryFn: ({ signal }) =>
-        request<{ trading: { fee_group_code: string } }>('/users/' + id + '/account-policy', { signal }) });
+        request<{ vip: { manual_group: string | null }; trading: { fee_group_code: string } }>('/users/' + id + '/account-policy', { signal }) });
     const [choice, setChoice] = useState('');
-    const current = policy.data?.trading.fee_group_code;
+    const current = policy.data && (policy.data.vip.manual_group ?? '@auto');
+    const label = (code: string | undefined) => code === '@auto' ? t('policy.auto') : code;
     return <Panel title={t('policy.group')}>
         <div className="customer-form">
             {policy.error && <Notice tone="red">{policy.error.message}</Notice>}
             <select aria-label={t('policy.group')} disabled={busy || !current} value={choice || current || ''} onChange={e => setChoice(e.target.value)}>
+                <option value="@auto">{t('policy.auto')}{current === '@auto' ? ' · ' + policy.data?.trading.fee_group_code : ''}</option>
                 {groups.data?.fee_groups.map(g => <option key={g.code}>{g.code}</option>)}
             </select>
             <button className="btn" disabled={busy || !choice || choice === current} onClick={async () => {
-                if (await confirmDialog({ title: t('policy.group'), message: current + ' → ' + choice, confirmLabel: t('customers.confirm') }))
-                    await run(() => request('/users/' + id + '/fee-group', { method: 'PUT', body: { fee_group_code: choice } }));
+                if (await confirmDialog({ title: t('policy.group'), message: label(current) + ' → ' + label(choice), confirmLabel: t('customers.confirm') }))
+                    await run(() => request('/users/' + id + '/fee-group', { method: 'PUT', body: { fee_group_code: choice === '@auto' ? null : choice } }));
             }}>{t('customers.save')}</button>
         </div>
     </Panel>;
@@ -120,6 +122,7 @@ export default function PolicyPage() {
                     const form = new FormData(event.currentTarget);
                     const code = group || String(form.get('code'));
                     void save('/fee-groups/' + encodeURIComponent(code), {
+                        threshold_irt: form.get('threshold') || null,
                         maker_fee_bps: Number(form.get('maker')), taker_fee_bps: Number(form.get('taker')),
                     }, code);
                 }}>
@@ -128,6 +131,11 @@ export default function PolicyPage() {
                             {groupOptions}<option value="">{t('policy.new')}</option>
                         </select></label>
                         {!group && <label className="customer-span">{t('policy.code')}<input name="code" required pattern="[a-z0-9][a-z0-9_\x2d]{0,39}" /></label>}
+                        {group !== 'standard' && group !== 'institutional' && <label className="customer-span">
+                            {t('policy.threshold')}
+                            <input name="threshold" dir="ltr" inputMode="numeric" pattern="[1-9][0-9]{0,17}" defaultValue={selectedGroup?.threshold_irt ?? ''} />
+                            <small>{t('policy.thresholdHint')}</small>
+                        </label>}
                         <label>Maker (bps)<input name="maker" type="number" required min="0" max="10000" defaultValue={selectedGroup?.maker_fee_bps}/></label>
                         <label>Taker (bps)<input name="taker" type="number" required min="0" max="10000" defaultValue={selectedGroup?.taker_fee_bps}/></label>
                         <button className="btn primary">{t('customers.save')}</button>
