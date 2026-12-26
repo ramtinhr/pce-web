@@ -1,4 +1,3 @@
-import { WorkspaceNav } from './WorkspaceNav';
 import { useEffect, useLayoutEffect } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 
@@ -20,6 +19,7 @@ export default function Layout() {
     // A new page starts from its own defaults, not the last page's state. A
     // layout effect runs before the new page's own effects can report.
     useLayoutEffect(() => {
+        window.scrollTo(0, 0);
         usePageStatusStore.getState().actions.reset();
         useShellStore.getState().setSidebarOpen(false);
     }, [path]);
@@ -33,7 +33,6 @@ export default function Layout() {
             <div className="main">
                 <Topbar page={page} />
                 <div className="container">
-                    <WorkspaceNav active={page.nav || path} />
                     <div className="content-body">
                         <ErrorBanner />
                         {/* Keyed by path so each page mounts fresh, like a page load. */}

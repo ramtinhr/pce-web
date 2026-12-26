@@ -12,33 +12,8 @@
 .sidebar .nav-link.active { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 30%, transparent); }
 .topbar-title h1 { font-size: 19px; }
 .topbar-right { flex-wrap: wrap; }
-.workspace-nav, .workspace-group, .workspace-links, .btn.finder-trigger,
+.btn.finder-trigger,
 .finder-field, .finder-results a, .queue-switch { display: flex; align-items: center; gap: 9px; }
-.workspace-nav { border-block-end: 1px solid var(--border); gap: 16px; }
-.workspace-group {
-    flex: none;
-    padding-inline-end: 16px;
-    border-inline-end: 1px solid var(--line);
-    color: var(--text-dim);
-    font-size: 12px;
-}
-.workspace-links { overflow: auto; scrollbar-width: thin; gap: 4px; }
-.workspace-links a {
-    padding: 12px 15px;
-    color: var(--text-dim);
-    text-decoration: none;
-    font-size: 13px;
-    font-weight: 600;
-    white-space: nowrap;
-    border-bottom: 3px solid transparent;
-}
-.workspace-links a:hover, .customer-tabs button:hover { color: var(--text); background: var(--surface-hover); }
-.workspace-links a[aria-current] {
-    color: var(--accent-text);
-    border-color: var(--accent);
-    background: linear-gradient(transparent, var(--accent-soft));
-}
-.page-market .workspace-nav { margin-block-end: 8px; }
 .btn.finder-trigger { color: var(--text-dim); padding: 7px 10px; }
 .finder-trigger kbd { border: 1px solid var(--line); padding: 2px 5px; border-radius: 4px; font: 11px var(--sans); }
 .finder {
@@ -94,13 +69,12 @@
     :is(.operations-table,.withdrawal-table) thead th:last-child { z-index: 3; }
 }
 @media (max-width: 1250px) {
-    .finder-trigger kbd, .workspace-group { display: none; }
+    .finder-trigger kbd { display: none; }
 }
 @media (max-width: 760px) {
     .topbar { position: static; gap: 8px; }
     .topbar-right { width: 100%; gap: 6px; }
     .topbar-title h1 { font-size: 17px; }
-    .workspace-links a { padding: 10px; }
     .app-shell section.panel { padding: 12px; }
     .panel .filters > .filter-field { flex: 1 1 140px; min-width: 0; }
     .app-shell .admins-grid { grid-template-columns: minmax(0, 1fr); }
@@ -112,26 +86,24 @@
     color: color-mix(in srgb, var(--text-dim) 65%, var(--text));
 }
 @media (max-width: 760px) {
-    .workspace-links { flex-wrap: wrap; }
-    .workspace-links a { flex: auto; text-align: center; white-space: normal; }
-    .table-scroll:has(> :is(.operations-table,.withdrawal-table)) { max-height: none; border: 0; }
-    :is(.operations-table,.withdrawal-table).data-table { display: block; min-width: 0; }
-    :is(.operations-table,.withdrawal-table) thead {
+    .table-scroll:has(> :is(.operations-table,.withdrawal-table,.admins-table,.recent-orders,.mt-table,.customers-workspace .data-table)) { max-height: none; border: 0; }
+    :is(.operations-table,.withdrawal-table,.admins-table,.recent-orders,.mt-table,.customers-workspace .data-table).data-table { display: block; min-width: 0; }
+    :is(.operations-table,.withdrawal-table,.admins-table,.recent-orders,.mt-table,.customers-workspace .data-table) thead {
         position: absolute;
         width: 1px;
         height: 1px;
         overflow: hidden;
         clip-path: inset(50%);
     }
-    :is(.operations-table,.withdrawal-table) tbody { display: grid; gap: 12px; }
-    :is(.operations-table,.withdrawal-table) tbody tr {
+    :is(.operations-table,.withdrawal-table,.admins-table,.recent-orders,.mt-table,.customers-workspace .data-table) tbody { display: grid; gap: 12px; }
+    :is(.operations-table,.withdrawal-table,.admins-table,.recent-orders,.mt-table,.customers-workspace .data-table) tbody tr {
         display: block;
         min-width: 0;
         padding: 8px 12px;
         border: 1px solid var(--border);
         border-radius: 10px;
     }
-    :is(.operations-table,.withdrawal-table).data-table tbody td:not([colspan]) {
+    :is(.operations-table,.withdrawal-table,.admins-table,.recent-orders,.mt-table,.customers-workspace .data-table).data-table tbody td:not([colspan]) {
         display: block;
         min-width: 0;
         max-width: none;
@@ -140,7 +112,7 @@
         padding: 6px 0;
         border: 0;
     }
-    :is(.operations-table,.withdrawal-table) td[data-label]:not([data-label=""])::before {
+    :is(.operations-table,.withdrawal-table,.admins-table,.recent-orders,.mt-table,.customers-workspace .data-table) td[data-label]:not([data-label=""])::before {
         display: block;
         content: attr(data-label);
         font: 12px var(--sans);
@@ -151,3 +123,110 @@
     .operations-table .btn, .withdrawal-table .btn { justify-content: center; min-height: 40px; }
     .operations-table .btn { width: 100%; }
 }
+
+/* Contain the controls themselves, leaving wide data grids independently scrollable. */
+.main .content-body { padding-top: 0; }
+.main .topbar { background: var(--surface); border-color: var(--border); }
+.topbar-title, .topbar-right, .panel-header > *, .toolbar-group, .mt-row > *,
+.filters > *, .customer-toolbar > *, .customer-detail-grid > *, .segmented {
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+}
+.topbar-right, .panel-header h2, .segmented { flex-wrap: wrap; }
+.main .panel-header { row-gap: 6px; }
+.panel .filter-field { min-width: 0; max-width: 100%; }
+.panel .filter-field :is(input, select, textarea) { max-width: 100%; }
+.main .toolbar-group select, .main .toolbar-group input { min-width: 0; max-width: 100%; }
+.main .btn { white-space: normal; overflow-wrap: anywhere; }
+.main .panel-hint { line-height: 1.6; font-size: 12px; }
+.main .table-scroll { max-width: 100%; }
+.main .data-table td:is(.wrap, .customer-wrap) { overflow-wrap: anywhere; }
+.main .mk-trade { container-type: inline-size; }
+@container (max-width: 530px) {
+    .mk-trade .mk-forms { grid-template-columns: minmax(0, 1fr); }
+}
+.mk-user, .mk-pair, .mk-tabs, .mk-intervals { min-width: 0; max-width: 100%; flex-wrap: wrap; }
+.mk-user select, .mk-pair select { min-width: 0; max-width: 100%; }
+@media (max-width: 760px) {
+    .topbar-title { flex: 1 1 200px; }
+    .topbar-right { width: auto; }
+    .topbar-right .finder-trigger span { display: none; }
+    .topbar-right .finder-trigger { min-height: 38px; }
+    .panel-header .toolbar-group, .filters .segmented { width: 100%; }
+    .segmented button { flex: 1 1 auto; padding: 8px; }
+    .main .segmented { border-radius: 12px; }
+    .main .customer-identity { min-width: 0; flex-basis: 185px; overflow-wrap: anywhere; }
+    .main .customer-tabs { flex-wrap: wrap; }
+    .main .customer-tabs button { flex: auto; }
+}
+
+/* Manual order desk */
+.trade-desk { container-type: inline-size; }
+.trade-desk .mt-layout { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; gap: 16px; margin-bottom: 16px; }
+.trade-desk .mt-layout > .panel { margin: 0; display: flex; flex-direction: column; padding: clamp(16px, 2cqi, 26px); }
+.trade-desk .mt-form { border: 0; min-width: 0; margin: 0; padding: 0; gap: 18px; }
+.trade-desk .mt-row, .ticket-summary { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; }
+.trade-desk .mt-side { border-radius: 9px; min-height: 44px; }
+.trade-desk .mt-side button { flex: 1; border-radius: 6px; font-size: 14px; }
+.trade-desk .mt-side .active[data-side="buy"] { background: var(--green-soft); }
+.trade-desk .mt-side .active[data-side="sell"] { background: var(--red-soft); }
+.trade-desk .series-chip { border-radius: 8px; font-family: inherit; min-height: 34px; padding: 6px 12px; }
+.trade-desk .series-chip[aria-pressed=true] { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-text); }
+.trade-desk .mt-label-note { color: var(--text-dim); opacity: 1; margin-inline-start: 4px; }
+.trade-desk .mt-mode { padding: 14px; background: var(--rail); }
+.trade-desk .mt-options { border: none; padding: 0; margin-bottom: 18px; }
+.trade-desk .switch { grid-column: 1 / -1; order: 1; white-space: normal; }
+.trade-desk .mt-disabled { opacity: .7; }
+.trade-desk .mt-notice { margin-bottom: 16px; border-radius: 9px; }
+.trade-desk .mt-actions { margin-top: auto; padding-top: 16px; border-top: 1px solid var(--border); }
+.trade-desk .mt-actions .btn { flex: 1; min-height: 44px; font-size: 14px; }
+.trade-desk .mt-actions .primary { background: #4059d4; color: white; }
+.trade-desk .mt-actions .primary:hover:enabled { background: #3349bc; }
+.trade-desk .mt-actions .panel-hint { flex-basis: 100%; text-align: center; }
+.ticket-summary { margin: 0 0 18px; background: var(--rail); padding: 16px; border-radius: 10px; overflow-wrap: anywhere; }
+.ticket-summary dt { font-size: 12px; color: var(--text-dim); }
+.ticket-summary dd { margin: 5px 0 0; font-weight: 600; font-size: 15px; }
+.desk-route { grid-column: 1 / -1; }
+.trade-desk .desk-route .mt-actions { margin-top: 18px; }
+.trade-desk .desk-history .empty-state { padding: 26px 12px; background: var(--surface-2); border-radius: 8px; color: var(--text-dim); }
+.trade-desk .desk-history .segmented button { min-height: 32px; }
+@container (max-width: 840px) {
+    .trade-desk .mt-layout { grid-template-columns: minmax(0, 1fr); }
+}
+@container (max-width: 490px) {
+    .trade-desk .mt-row:not(:first-child), .trade-desk .mt-options { grid-template-columns: minmax(0,1fr); }
+    .trade-desk .mt-side button { padding-inline: 4px; }
+    .trade-desk .mt-row { gap: 10px; }
+    .trade-desk .mt-actions .btn { flex-basis: 100%; }
+}
+
+/* Chart controls can occupy several lines, especially in translated views. */
+.main .chart-toolbar { position: static; box-shadow: none; }
+.main .pagination-controls, .main .stat-head { flex-wrap: wrap; }
+.main .pagination-controls { max-width: 100%; }
+.main .stat { box-shadow: none; }
+.main .stat-label, .main .toolbar-label, .main .stat-sub { color: var(--text-dim); text-transform: none; letter-spacing: normal; font-size: 12px; }
+.main .stat-value, .main .mt-summary strong { white-space: normal; overflow-wrap: anywhere; line-height: 1.35; }
+.main .stat-select { max-width: 100%; }
+@media (min-width: 761px) { .main .admins-table td.mt-actions { display: table-cell; } }
+.main .admins-table .btn { padding: 8px 10px; }
+.main .mt-order-head, .main .mt-sub, .confirm-message, .main .error-banner { overflow-wrap: anywhere; }
+.main .mt-order-head > *, .main .mt-summary > * { min-width: 0; }
+.payment-reviews { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit,minmax(min(100%,440px),1fr)); align-items: start; }
+.payment-reviews article { border: 1px solid var(--border); border-radius: 12px; padding: 18px; font-size: 14px; display: grid; gap: 16px; overflow-wrap: anywhere; }
+.payment-reviews header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; align-items: center; }
+.payment-reviews header strong { font-size: 18px; }
+.payment-reviews dl { display: grid; gap: 10px; background: var(--rail); padding: 12px; border-radius: 8px; }
+.payment-reviews dl > div { display: flex; flex-wrap: wrap; gap: 6px; justify-content: space-between; }
+.payment-reviews dt { color: var(--text-dim); }
+.payment-reviews dd, .payment-reviews dl { margin: 0; }
+.payment-reviews summary { cursor: pointer; color: var(--accent-text); }
+.payment-reviews img { max-width: 100%; max-height: 400px; margin-top: 12px; }
+.payment-reviews fieldset { margin: 0; padding: 0; border: 0; gap: 10px; }
+.payment-reviews textarea { resize: vertical; }
+
+.desk-route [role="region"] { scroll-margin-block: 100px 20px; }
+.desk-route [role="region"]:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 4px; }
+.trade-desk .mt-place:enabled:not(.mt-confirm) { background: var(--accent-soft); color: var(--accent-text); border-color: var(--accent); }
+.trade-desk .desk-route .primary:not(:hover) { background: var(--surface-2); color: var(--text); }

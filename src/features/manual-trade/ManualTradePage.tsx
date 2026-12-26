@@ -5,7 +5,7 @@ import { usePageStatus } from '../../shared/stores/pageStatus';
 import { useTheme } from '../../shared/stores/theme';
 import { cx } from '../../shared/lib';
 import { useDeskConfig } from './api';
-import { OrderForm } from './components/OrderForm';
+import { OrderForm, TicketActions } from './components/OrderForm';
 import { OrdersPanel } from './components/OrdersPanel';
 import { PreviewPanel } from './components/PreviewPanel';
 import { useDeskMode } from './useDeskMode';
@@ -29,17 +29,19 @@ export default function ManualTradePage() {
     const ticket = useOrderTicket(config);
 
     return (
-        <>
+        <div className="trade-desk">
             <div className={cx('mt-notice', notice?.tone)} hidden={!notice}>{notice ? t(notice.key) : ''}</div>
 
             <div className="mt-layout">
-                <OrderForm ticket={ticket} config={config} configTried={configTried} />
-                <PreviewPanel ticket={ticket} />
+                <OrderForm ticket={ticket} config={config} />
+                <PreviewPanel ticket={ticket}>
+                    <TicketActions ticket={ticket} config={config} configTried={configTried} />
+                </PreviewPanel>
             </div>
 
             <OrdersPanel />
 
             <footer className="page-footer">{t('manual.footer')}</footer>
-        </>
+        </div>
     );
 }

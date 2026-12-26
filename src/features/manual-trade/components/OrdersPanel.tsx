@@ -165,14 +165,15 @@ export function OrdersPanel() {
     let body;
     if (orders.error) body = <EmptyState icon="⚠️" text={orders.error.message} />;
     else if (!list) body = <div className="skeleton">{t('manual.orders.loading')}</div>;
-    else if (list.length === 0) body = <EmptyState icon="🗒️" text={t('manual.orders.empty')} />;
+    else if (list.length === 0) body = <EmptyState text={t('manual.orders.empty')} />;
     else body = list.map((o) => <OrderCard key={o.id} order={o} cancelling={cancelling} />);
 
     return (
-        <section className="panel">
+        <section className="panel desk-history">
             <div className="panel-header">
                 <h2><span>{t('manual.orders.title')}</span> <span className="count">{list ? list.length : 0}</span></h2>
                 <div className="toolbar-group">
+                    <button className="btn" disabled={orders.isFetching} onClick={() => void orders.refetch()}>{t('common.refresh')}</button>
                     <Segmented value={filter} dataKey="status"
                                options={ORDER_FILTERS.map(([value, key]) => ({ value, label: t(key) }))}
                                onPick={(value) => { if (value === filter) void orders.refetch(); else setFilter(value); }} />
