@@ -8,6 +8,7 @@ import { confirmDialog, Notice, Panel } from '../../shared/ui';
 import { customerApi, userPath } from './api';
 import { ProfileForm, WalletTools, BankAccounts } from './CustomerForms';
 import { CustomerHistory } from './CustomerHistory';
+import { SecuredWalletTools } from './SecuredWalletTools';
 
 export function CustomerDetail({id}:{id:string}) {
     const {t,format} = useI18n();
@@ -52,7 +53,10 @@ export function CustomerDetail({id}:{id:string}) {
                 }}><label>{t('customers.changeStatus')}<select value={status || transitions[u.status][0]} disabled={busy} onChange={e=>setStatus(e.target.value)}>{transitions[u.status].map(s=><option key={s} value={s}>{t(`customers.${s}`)}</option>)}</select></label><label>{t('customers.reason')}<textarea value={reason} required maxLength={500} disabled={busy} onChange={e=>setReason(e.target.value)}/></label><button className="btn" disabled={busy}>{t('customers.reviewChange')}</button></form>}
             </Panel><Notice>{t('customers.integrityHint')}</Notice></div>
         </div>}
-        {tab==='wallets' && <WalletTools id={id} user={u} wallets={detail.data.wallets} busy={busy} run={run}/>}
+        {tab==='wallets' && <>
+            <WalletTools id={id} user={u} wallets={detail.data.wallets} busy={busy} run={run}/>
+            <SecuredWalletTools id={id} busy={busy} run={run}/>
+        </>}
         {tab==='banks' && <BankAccounts id={id} closed={u.status==='closed'} busy={busy} run={run}/>}
         {tab==='activity' && <CustomerHistory key="activity" id={id}/>}
         {tab==='audit' && <CustomerHistory key="audit" id={id} audit/>}
