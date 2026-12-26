@@ -67,7 +67,7 @@ export const NAV: NavGroup[] = [
     {
         label: 'nav.group.configuration',
         icon: configuration,
-        items: [item('/providers', 'nav.providers'), item('/admins', 'nav.admins')],
+        items: [item('/providers', 'nav.providers'), item('/admins', 'nav.admins'), item('/settings', 'security.title')],
     },
 ];
 
@@ -104,6 +104,7 @@ export const PAGES: Record<string, PageMeta> = {
     '/kyc': { title: 'kyc.title', subtitle: 'kyc.subtitle', docTitle: 'kyc.title' },
     '/referrals': { title: 'referrals.title', subtitle: 'referrals.subtitle', docTitle: 'referrals.title' },
     '/customers': { title: 'customers.title', subtitle: 'customers.subtitle', docTitle: 'customers.title' },
+    '/settings': { title: 'security.title', subtitle: 'security.description', docTitle: 'security.title' },
     '/admins': { title: 'page.admins.title', subtitle: 'page.admins.sub', docTitle: 'admins.docTitle', status: 'status.loading' },
 };
 

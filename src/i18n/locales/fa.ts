@@ -34,6 +34,18 @@ const locale: LocaleDef = {
     // falling through to DejaVu Sans Mono, which does not shape them.
     monoFont: "'SF Mono', 'Cascadia Code', Consolas, 'Roboto Mono', 'Vazirmatn', 'Noto Sans Arabic', monospace",
     strings: {
+        'security.preferences': 'تنظیمات نمایش',
+        'security.title': 'امنیت حساب',
+        'security.description': 'برای ورود، کد برنامه Google Authenticator لازم باشد.',
+        'security.code': 'کد برنامه احراز هویت',
+        'security.invalid': 'کد جدید Google Authenticator را وارد کنید.',
+        'security.enabled': 'فعال',
+        'security.disabled': 'غیرفعال',
+        'security.unavailable': 'راه‌اندازی برنامه احراز هویت در دسترس نیست.',
+        'security.setup': 'راه‌اندازی برنامه احراز هویت',
+        'security.disable': 'غیرفعال‌کردن برنامه احراز هویت',
+        'security.password': 'رمز عبور فعلی',
+        'security.instructions': 'در Google Authenticator یک حساب مبتنی بر زمان با این کلید اضافه کنید و کد شش‌رقمی آن را وارد کنید.',
         'exchange.all': 'همهٔ صرافی‌ها',
         'exchange.search': 'جستجوی صرافی',
         'exchange.clear': 'پاک کردن انتخاب‌ها',

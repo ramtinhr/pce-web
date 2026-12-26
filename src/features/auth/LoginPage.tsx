@@ -26,6 +26,7 @@ export default function LoginPage() {
 
     const [username, setUsername] = useState('');
     const [password, setPassword] = useState('');
+    const [factor, setFactor] = useState<string | null>(null);
     const [busy, setBusy] = useState(false);
     const [error, setError] = useState<Message | null>(null);
     const passwordRef = useRef<HTMLInputElement>(null);
@@ -43,12 +44,19 @@ export default function LoginPage() {
         }
         setBusy(true);
         setError(null);
-        const result = await login(username.trim(), password);
+        const result = await login(username.trim(), password, factor ?? undefined);
         setBusy(false);
         if (result.ok) {
             navigate(next, { replace: true });
             return;
         }
+        if (result.reason === 'factor') {
+            setFactor('');
+            setError(result.message === 'authenticator_invalid' ? msg('security.invalid') : null);
+            requestAnimationFrame(() => document.getElementById('login-authenticator')?.focus());
+            return;
+        }
+        setFactor(null);
         // Clear only the password: retyping a username is not what went wrong.
         setPassword('');
         passwordRef.current?.focus();
@@ -88,6 +96,11 @@ export default function LoginPage() {
                                             invalid={!!error} disabled={busy} />
                     </div>
 
+                    {factor !== null && <div className="auth-field">
+                        <label htmlFor="login-authenticator">{t('security.code')}</label>
+                        <input id="login-authenticator" inputMode="numeric" autoComplete="one-time-code" dir="ltr"
+                               maxLength={6} required value={factor} onChange={(event) => setFactor(event.target.value)} />
+                    </div>}
                     <button type="submit" className="auth-submit" disabled={busy}>
                         {busy && <span className="auth-spinner" aria-hidden="true" />}
                         {t(busy ? 'login.submitting' : 'login.submit')}

@@ -1,9 +1,9 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 import { useI18n } from '../../../i18n';
 import { cx } from '../../../shared/lib';
 import { usePageStatus } from '../../../shared/stores/pageStatus';
-import { confirmDialog, DataTable, EmptyState, Segmented, type Column } from '../../../shared/ui';
+import { confirmDialog, DataTable, EmptyState, Pagination, Segmented, type Column } from '../../../shared/ui';
 import { isLive, LIVE_STATUSES, useCancelOrder, useManualOrders, type ManualLeg, type ManualOrder } from '../api';
 import { baseAsset, fmtPrice, fmtQty, VenueTag } from '../format';
 
@@ -158,9 +158,15 @@ function OrderCard({ order: o, cancelling }: { order: ManualOrder; cancelling: C
 export function OrdersPanel() {
     const { t } = useI18n();
     const [filter, setFilter] = useState('');
-    const orders = useManualOrders(filter);
+    const [page, setPage] = useState(1);
+    const panel = useRef<HTMLElement>(null);
+    const orders = useManualOrders(filter, page);
+    const resolvedPage = orders.data?.page;
+    useEffect(() => {
+        if (resolvedPage && resolvedPage !== page) setPage(resolvedPage);
+    }, [resolvedPage, page]);
     const cancelling = useCancelling();
-    const list = orders.data;
+    const list = orders.data?.orders;
 
     let body;
     if (orders.error) body = <EmptyState icon="⚠️" text={orders.error.message} />;
@@ -169,17 +175,21 @@ export function OrdersPanel() {
     else body = list.map((o) => <OrderCard key={o.id} order={o} cancelling={cancelling} />);
 
     return (
-        <section className="panel desk-history">
+        <section ref={panel} className="panel desk-history">
             <div className="panel-header">
-                <h2><span>{t('manual.orders.title')}</span> <span className="count">{list ? list.length : 0}</span></h2>
+                <h2><span>{t('manual.orders.title')}</span> <span className="count">{orders.data?.total ?? 0}</span></h2>
                 <div className="toolbar-group">
                     <button className="btn" disabled={orders.isFetching} onClick={() => void orders.refetch()}>{t('common.refresh')}</button>
                     <Segmented value={filter} dataKey="status"
                                options={ORDER_FILTERS.map(([value, key]) => ({ value, label: t(key) }))}
-                               onPick={(value) => { if (value === filter) void orders.refetch(); else setFilter(value); }} />
+                               onPick={(value) => { if (value === filter) void orders.refetch(); else { setPage(1); setFilter(value); } }} />
                 </div>
             </div>
             <div>{body}</div>
+            {orders.data && <Pagination data={orders.data} onPage={(next) => {
+                setPage(next);
+                panel.current?.scrollIntoView({ block: 'start' });
+            }} />}
         </section>
     );
 }
