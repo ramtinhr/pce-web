@@ -3,9 +3,10 @@ import { initial } from '../../../shared/lib';
 import { DataTable, StatusBadge, type Column } from '../../../shared/ui';
 import type { AdminRow } from '../api';
 
-export function AdminsTable({ rows, selfId, onReset, onRemove }: {
+export function AdminsTable({ rows, selfId, onAccess, onReset, onRemove }: {
     rows: AdminRow[] | undefined;
     selfId: number | undefined;
+    onAccess: (row: AdminRow) => void;
     onReset: (row: AdminRow) => void;
     onRemove: (row: AdminRow) => void;
 }) {
@@ -24,6 +25,7 @@ export function AdminsTable({ rows, selfId, onReset, onRemove }: {
                 </div>
             ),
         },
+        {key:'role', header:t('wh.access'), cell:r=>r.roles.map(role=><div key={role}>{t('wh.'+role)}</div>)},
         { key: 'lastLogin', header: t('admins.col.lastLogin'), className: 'muted', cell: (row) => when(row.last_login_at) },
         {
             key: 'sessions',
@@ -47,6 +49,7 @@ export function AdminsTable({ rows, selfId, onReset, onRemove }: {
             className: 'mt-actions',
             // Nobody resets or removes themselves here: that is what "Your password" is for.
             cell: (row) => row.id !== selfId && <>
+                <button className="btn mt-small" type="button" onClick={() => onAccess(row)}>{t('wh.edit')}</button>{' '}
                 <button className="btn mt-small" type="button" onClick={() => onReset(row)}>{t('admins.resetPassword')}</button>
                 {' '}
                 <button className="btn mt-small mt-danger" type="button" onClick={() => onRemove(row)}>{t('admins.remove')}</button>

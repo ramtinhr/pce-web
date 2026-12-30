@@ -1,3 +1,4 @@
+import {EditAccess} from './components/AccessFields';
 import { useState } from 'react';
 
 import { msg, rawMsg, renderMessage, useI18n, type Message } from '../../i18n';
@@ -15,6 +16,7 @@ export default function AdminsPage() {
     const { data: admins } = useAdmins();
     const removeAdmin = useRemoveAdmin();
     const [notice, setNotice] = useState<PageNotice | null>(null);
+    const [edit,setEdit]=useState<AdminRow|null>(null);
     const [resetFor, setResetFor] = useState<AdminRow | null>(null);
 
     const done = (message: Message) => setNotice({ message, tone: 'green' });
@@ -40,10 +42,11 @@ export default function AdminsPage() {
             {notice && <Notice tone={notice.tone}>{renderMessage(notice.message)}</Notice>}
 
             <Panel title={t('admins.panel.title')} count={admins?.length ?? 0} hint={t('admins.panel.hint')}>
-                <AdminsTable rows={admins} selfId={me?.id} onRemove={remove}
-                             onReset={(row) => { setResetFor(row); setNotice(null); }} />
+                <AdminsTable rows={admins} selfId={me?.id} onRemove={remove} onAccess={row=>{setResetFor(null);setEdit(row);setNotice(null)}}
+                             onReset={(row) => { setEdit(null);setResetFor(row); setNotice(null); }} />
             </Panel>
 
+            {edit&&<EditAccess key={edit.id} row={edit} close={()=>setEdit(null)} done={()=>{setEdit(null);done(msg('wh.changed'))}}/>}
             {resetFor && (
                 <ResetPasswordForm key={resetFor.id} row={resetFor} onCancel={() => setResetFor(null)}
                                    onDone={(message) => { setResetFor(null); done(message); }} />

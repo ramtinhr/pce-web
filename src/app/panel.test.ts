@@ -9,7 +9,7 @@ test('one sidebar exposes trading and backoffice pages with a single home and ad
     expect(paths).toHaveLength(new Set(paths).size);
     expect(paths).toEqual(expect.arrayContaining([
         '/dashboard', '/market', '/providers', '/customers', '/referrals', '/bank-accounts',
-        '/withdrawals', '/deposits', '/payments', '/ledger', '/auctions', '/p2p', '/admins',
+        '/withdrawals', '/cash', '/deposits', '/payments', '/ledger', '/auctions', '/p2p', '/admins',
     ]));
     expect(paths.every(path => path in PAGES)).toBe(true);
     expect(normalizePath('/')).toBe('/dashboard');

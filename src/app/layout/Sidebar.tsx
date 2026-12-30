@@ -11,9 +11,11 @@ import { useShellStore } from './shellStore';
 
 export function Sidebar({ activeHref, pathname }: { activeHref: string; pathname: string }) {
     const { t } = useI18n();
+    const account=useCurrentAdmin();
+    const groups=account?.roles.includes('admin')?NAV:NAV.map(g=>({...g,items:g.items.filter(i=>['/cash','/settings'].includes(i.href))})).filter(g=>g.items.length);
     const sidebar = useRef<HTMLElement>(null);
     const mobileOpen = useShellStore(s => s.sidebarOpen);
-    const activeGroup = NAV.find(group => group.items.some(item => item.href === activeHref))?.label;
+    const activeGroup = groups.find(group => group.items.some(item => item.href === activeHref))?.label;
     const [selection, setSelection] = useState({ pathname, expanded: activeGroup });
     if (selection.pathname !== pathname) {
         setSelection({ pathname, expanded: activeGroup });
@@ -58,7 +60,7 @@ export function Sidebar({ activeHref, pathname }: { activeHref: string; pathname
             </div>
             <nav className="nav" aria-label={t('nav.label')}>
                 <ul className="nav-list">
-                    {NAV.map(group => {
+                    {groups.map(group => {
                         const expanded = expandedGroup === group.label;
                         const submenuId = `submenu-${group.label.replaceAll('.', '-')}`;
                         return (
@@ -101,7 +103,7 @@ function SidebarUser() {
             <span className="sidebar-user-avatar" aria-hidden="true">{initial(admin.username)}</span>
             <div className="sidebar-user-text">
                 <span className="sidebar-user-name">{admin.username}</span>
-                <span className="sidebar-user-role">{t('shell.role')}</span>
+                <span className="sidebar-user-role">{admin.roles.map(role=>t('wh.'+role)).join(' · ')}</span>
             </div>
             <button type="button" className="sidebar-logout" onClick={() => void logout()}
                     title={t('shell.signOut')} aria-label={t('shell.signOut')}>

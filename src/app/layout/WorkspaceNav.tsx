@@ -1,3 +1,4 @@
+import { useCurrentAdmin } from '../../features/auth/store';
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useI18n } from '../../i18n';
@@ -6,11 +7,13 @@ import { NAV } from './nav';
 
 export function PageFinder() {
     const { t } = useI18n();
+    const account=useCurrentAdmin();
+    const groups=account?.roles.includes('admin')?NAV:NAV.map(g=>({...g,items:g.items.filter(i=>['/cash','/settings'].includes(i.href))})).filter(g=>g.items.length);
     const dialog = useRef<HTMLDialogElement>(null);
     const input = useRef<HTMLInputElement>(null);
     const [query, setQuery] = useState('');
     const [index, setIndex] = useState(0);
-    const results = NAV.flatMap(group => group.items.map(item => ({
+    const results = groups.flatMap(group => group.items.map(item => ({
         ...item, group: t(group.label), icon: group.icon, title: t(item.label),
     }))).filter(item => [item.title, item.group, item.href].join(' ').toLowerCase().includes(query.trim().toLowerCase()));
     const selected = Math.min(index, results.length - 1);

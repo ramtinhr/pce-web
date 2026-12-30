@@ -1,10 +1,11 @@
+import type { Access } from '../auth/api';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 
 import { request } from '../../shared/api';
 import { useLiveQuery } from '../../shared/hooks';
 import { authApi } from '../auth/api';
 
-export interface AdminRow {
+export interface AdminRow extends Access {
     id: number;
     username: string;
     created_at: string;
@@ -15,7 +16,7 @@ export interface AdminRow {
 
 export const adminsApi = {
     list: (signal?: AbortSignal) => request<{ admins: AdminRow[] }>('/admins', { signal }).then((r) => r.admins),
-    create: (username: string, password: string) => request<void>('/admins', { method: 'POST', body: { username, password } }),
+    create: (body: {username:string; password:string} & Access) => request<void>('/admins', { method:'POST', body }),
     remove: (id: number) => request<void>(`/admins/${id}`, { method: 'DELETE' }),
     resetPassword: (id: number, password: string) => request<void>(`/admins/${id}/password`, { method: 'POST', body: { password } }),
 };
@@ -33,8 +34,10 @@ function useAdminMutation<V>(mutationFn: (vars: V) => Promise<void>) {
     return useMutation({ mutationFn, onSuccess: () => queryClient.invalidateQueries({ queryKey: adminsKey }) });
 }
 
-export const useCreateAdmin = () => useAdminMutation((v: { username: string; password: string }) => adminsApi.create(v.username, v.password));
+export const useCreateAdmin = () => useAdminMutation((v: { username: string; password: string } & Access) => adminsApi.create(v));
 export const useRemoveAdmin = () => useAdminMutation((row: AdminRow) => adminsApi.remove(row.id));
 export const useResetPassword = () => useAdminMutation((v: { id: number; password: string }) => adminsApi.resetPassword(v.id, v.password));
 /** Also refreshes the list: it ends the admin's other sessions. */
 export const useChangeOwnPassword = () => useAdminMutation((v: { current: string; password: string }) => authApi.changePassword(v.current, v.password));
+
+export const useAccess = () => useAdminMutation((v:{id:number;access:Access})=>request<void>('/admins/'+v.id+'/access',{method:'POST',body:v.access}));

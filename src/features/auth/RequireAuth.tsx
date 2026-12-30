@@ -20,5 +20,7 @@ export function RequireAuth({ children }: { children: ReactNode }) {
         const next = encodeURIComponent(location.pathname + location.search);
         return <Navigate to={`/login?next=${next}${session.expired ? '&expired=1' : ''}`} replace />;
     }
+    if(!session.admin.roles.includes('admin') && !['/cash','/settings'].includes(location.pathname))
+        return <Navigate to="/cash" replace />;
     return <>{children}</>;
 }
