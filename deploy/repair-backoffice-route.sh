@@ -37,6 +37,15 @@ server {
     ssl_certificate_key $cert/privkey.pem;
     ssl_protocols TLSv1.2 TLSv1.3;
     location /.well-known/acme-challenge/ { root /var/www/certbot; }
+    location = /backoffice/v1/cash/receipts {
+        client_max_body_size 5m;
+        proxy_pass http://127.0.0.1:$port;
+        proxy_set_header Host \$host;
+        proxy_set_header X-Forwarded-For \$proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto \$scheme;
+        proxy_read_timeout 120s;
+    }
+
     location / {
         proxy_pass http://127.0.0.1:$port;
         proxy_set_header Host \$host;

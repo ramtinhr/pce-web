@@ -56,6 +56,18 @@ server {
         proxy_send_timeout 1h;
     }
 
+    location = /backoffice/v1/cash/receipts {
+        client_max_body_size 5m;
+        proxy_pass ${API_UPSTREAM};
+        proxy_http_version 1.1;
+        proxy_set_header Host              $host;
+        proxy_set_header X-Forwarded-For   $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $forwarded_proto;
+        # Manual and market orders in live mode wait up to 70s for the engine,
+        # and the order audit and trade report up to 110s for the bot.
+        proxy_read_timeout 120s;
+    }
+
     location /backoffice/ {
         proxy_pass ${API_UPSTREAM};
         proxy_http_version 1.1;

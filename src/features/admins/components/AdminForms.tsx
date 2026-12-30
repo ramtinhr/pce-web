@@ -1,3 +1,4 @@
+import {AccessFields, initialAccess, validAccess} from './AccessFields';
 import { useState } from 'react';
 
 import { msg, useI18n, type Message } from '../../../i18n';
@@ -10,15 +11,16 @@ type Done = (notice: Message) => void;
 
 export function AddAdminForm({ onDone }: { onDone: Done }) {
     const { t } = useI18n();
+    const [access,setAccess]=useState(initialAccess);
     const [username, setUsername] = useState('');
     const [pair, setPair] = useState(EMPTY_PAIR);
     const name = normalizeUsername(username);
 
     const { onSubmit, error, busy } = useValidatedSubmit(useCreateAdmin(), {
-        validate: () => usernameProblem(name) ?? passwordProblem(pair.password, pair.confirm),
-        variables: () => ({ username: name, password: pair.password }),
+        validate: () => !validAccess(access)?msg('wh.choose'):usernameProblem(name) ?? passwordProblem(pair.password, pair.confirm),
+        variables: () => ({ username: name, password: pair.password,...access }),
         onSuccess: () => {
-            setUsername('');
+            setUsername('');setAccess(initialAccess);
             setPair(EMPTY_PAIR);
             onDone(msg('admins.added', { username: name }));
         },
@@ -33,6 +35,7 @@ export function AddAdminForm({ onDone }: { onDone: Done }) {
                        maxLength={32} value={username} onChange={(e) => setUsername(e.target.value)} />
                 <span className="mt-sub">{t('admins.usernameRule')}</span>
             </div>
+            <AccessFields access={access} change={setAccess}/>
             <PasswordPair idPrefix="add" value={pair} onChange={setPair} generator />
         </FormPanel>
     );

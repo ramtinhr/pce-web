@@ -57,7 +57,7 @@ export const NAV: NavGroup[] = [
     {
         label: 'ops.money',
         icon: moneyMovement,
-        items: ['withdrawals', 'deposits', 'payments', 'ledger'].map(name => item(`/${name}`, `ops.${name}`)),
+        items: ['withdrawals', 'cash', 'deposits', 'payments', 'ledger'].map(name => item(`/${name}`, `ops.${name}`)),
     },
     {
         label: 'ops.trading',
@@ -100,6 +100,7 @@ export const PAGES: Record<string, PageMeta> = {
     '/providers': { title: 'page.providers.title', subtitle: 'page.providers.sub', docTitle: 'providers.docTitle', link: { href: '/dashboard', label: 'nav.overview' } },
     '/provider-edit': { title: 'page.providerEdit.title', subtitle: 'page.providerEdit.sub', docTitle: 'providerEdit.docTitle', link: { href: '/providers', label: 'nav.providers' }, nav: '/providers' },
     '/withdrawals': { title: 'withdrawals.title', subtitle: 'withdrawals.subtitle', docTitle: 'withdrawals.docTitle', status: 'status.loading' },
+    '/cash': { title: 'ops.cash', subtitle: 'cash.subtitle', docTitle: 'ops.cash' },
     '/account-policy': { title: 'policy.title', subtitle: 'policy.subtitle', docTitle: 'policy.title' },
     '/kyc': { title: 'kyc.title', subtitle: 'kyc.subtitle', docTitle: 'kyc.title' },
     '/referrals': { title: 'referrals.title', subtitle: 'referrals.subtitle', docTitle: 'referrals.title' },
