@@ -1,4 +1,4 @@
-import { useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { CryptoWithdrawals } from './CryptoWithdrawals';
 import { useRef, useState, type FormEvent } from 'react';
 import { msg, renderMessage, useI18n, type Message } from '../../i18n';
@@ -45,8 +45,8 @@ function ReviewForm({ selection: { row, action }, networks, onClose, onDone }: {
             })) return;
             const body: ReviewBody = { revision: row.revision, reason: reason.trim() };
             if (edit) Object.assign(body, { amount, destination: destination.trim(), network, beneficiary_name: beneficiary.trim(), note: note.trim() });
-            await mutation.mutateAsync({ row, action, body });
-            onDone(msg('withdrawals.saved'));
+            const response = await mutation.mutateAsync({ row, action, body });
+            onDone(msg(response.withdrawal.job_id?'jobs.submitted':'withdrawals.saved'));
         } catch (err) { setError((err as Error).message); }
         finally { submitting.current = false; setBusy(false); }
     }
@@ -121,8 +121,9 @@ function StandardWithdrawals() {
                 <button className="btn mt-small primary" disabled={!!selection || query.isFetching || query.isError} onClick={() => choose(row, 'approve')}>{t('withdrawals.action.approve')}</button>
                 <button className="btn mt-small" disabled={!!selection || query.isFetching || query.isError} onClick={() => choose(row, 'edit')}>{t('common.edit')}</button>
             </>}
-            {row.status === 'processing' && <button className="btn mt-small primary" disabled={!!selection || query.isFetching || query.isError} onClick={() => choose(row, 'paid')}>{t('withdrawals.action.paid')}</button>}
-            {['pending', 'processing'].includes(row.status) && <button className="btn mt-small mt-danger" disabled={!!selection || query.isFetching || query.isError} onClick={() => choose(row, 'reject')}>{t('withdrawals.action.reject')}</button>}
+            {row.job_id && <Link className="btn mt-small" to={'/jobs?q='+row.job_id}>{t('jobs.trace')}</Link>}
+            {!row.job_id && row.status === 'processing' && <button className="btn mt-small primary" disabled={!!selection || query.isFetching || query.isError} onClick={() => choose(row, 'paid')}>{t('withdrawals.action.paid')}</button>}
+            {!row.job_id && ['pending', 'processing'].includes(row.status) && <button className="btn mt-small mt-danger" disabled={!!selection || query.isFetching || query.isError} onClick={() => choose(row, 'reject')}>{t('withdrawals.action.reject')}</button>}
         </div> },
     ];
     return <>

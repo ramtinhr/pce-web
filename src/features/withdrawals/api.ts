@@ -8,6 +8,7 @@ export type WithdrawalStatus = typeof STATUSES[number];
 export type ReviewAction = 'edit' | 'approve' | 'reject' | 'paid';
 export interface Withdrawal {
     id: string;
+    job_id?: string;
     user_id: string | number;
     exchange_user_id: string;
     asset: string;
