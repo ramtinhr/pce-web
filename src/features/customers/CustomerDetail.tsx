@@ -18,14 +18,14 @@ export function CustomerDetail({id}:{id:string}) {
     const sections = ['overview','wallets','banks','activity','audit'];
     const requested = params.get('tab') || '';
     const tab = sections.includes(requested) ? requested : 'overview';
-    const [notice,setNotice] = useState<{text:string;error:boolean}|null>(null);
+    const [notice,setNotice] = useState<{text:string;error:boolean;job?:string}|null>(null);
     const [busy,setBusy] = useState(false);
     const cache = useQueryClient();
     const detail = useLiveQuery({errorBanner:'none',queryKey:['customer',id],queryFn:({signal})=>customerApi.detail(id,signal)});
     async function run(action:()=>Promise<unknown>) {
         if(busy) return;
         setBusy(true); setNotice(null);
-        try { await action(); await Promise.all([cache.invalidateQueries({queryKey:['customer',id]}),cache.invalidateQueries({queryKey:['customers']})]); setNotice({text:t('customers.saved'),error:false}); }
+        try { const response=await action() as {job_id?:string}|undefined; await Promise.all([cache.invalidateQueries({queryKey:['customer',id]}),cache.invalidateQueries({queryKey:['customers']})]); setNotice({text:t(response?.job_id?'jobs.submitted':'customers.saved'),error:false,job:response?.job_id}); }
         catch(e) { setNotice({text:(e as Error).message,error:true}); }
         finally { setBusy(false); }
     }
@@ -43,7 +43,7 @@ export function CustomerDetail({id}:{id:string}) {
             <div className="customer-hero-meta"><span>{t(u.is_demo?'customers.demo':'customers.real')}</span><strong>{t('customers.kyc')} {u.kyc_level}</strong><small>{t('customers.joined')} {format.date(u.created_at)}</small></div>
             <button className="btn" disabled={busy || detail.isFetching} onClick={()=>void cache.invalidateQueries({queryKey:['customer',id]})}>{t('customers.refresh')}</button>
         </section>
-        {notice && <Notice tone={notice.error?'red':'green'}>{notice.text}</Notice>}
+        {notice && <Notice tone={notice.error?'red':'green'}>{notice.text} {notice.job&&<Link to={'/jobs?q='+notice.job}>{t('jobs.trace')}</Link>}</Notice>}
         <nav className="customer-tabs" aria-label={t('customers.sections')}>{sections.map(s=><button key={s} className={tab===s?'active':''} aria-current={tab===s?'page':undefined} disabled={busy} onClick={()=>{setParams(p => { p.set("tab",s); return p; });setNotice(null);}}>{t(`customers.${s}`)}</button>)}</nav>
         {tab==='overview' && <div className="customer-detail-grid">
             <Panel title={t('customers.profile')} hint={t('customers.profileHint')}><ProfileForm key={u.updated_at} user={u} busy={busy} run={run}/></Panel>

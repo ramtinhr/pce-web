@@ -1,9 +1,9 @@
 import { Receipts } from './Receipts';
 import { Sales } from './Sales';
-import { useState, type FormEvent } from 'react';
+import { useState, useEffect, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { useI18n } from '../../i18n';
-import { request } from '../../shared/api/client';
+import { apiUrl, request } from '../../shared/api/client';
 import { useLiveQuery } from '../../shared/hooks/useLiveQuery';
 import { confirmDialog, DataTable, Notice, Panel } from '../../shared/ui';
 import { useCurrentAdmin } from '../auth/store';
@@ -22,7 +22,8 @@ type Pickup = {
 type Order = {
   id: string;
   buyer: string;
-  receiver: string;
+  receiver: string | null;
+  phone_suffix?: string;
   first_name: string;
   last_name: string;
   id_suffix: string;
@@ -67,10 +68,16 @@ export default function CashPage() {
   const short = order ? Math.max(0, order.amount - (site?.available ?? 0)) : 0;
   const fresh = (at?: string | null) => !!at && Date.parse(at) + 300000 > Date.now();
   const sameAdmin = admin?.username === order?.decided_by;
+  const [card, setCard] = useState('');
+  const [viewed, setViewed] = useState('');
+  const guest = order?.receiver === null;
   const ready =
-    fresh(pickup?.buyer_verified) && (order?.buyer === order?.receiver || fresh(pickup?.receiver_verified));
+    fresh(pickup?.buyer_verified) &&
+    (guest || order?.buyer === order?.receiver || fresh(pickup?.receiver_verified));
 
   function open(view: string, row?: Order, destination = '') {
+    setCard('');
+    setViewed('');
     setTab(view);
     if (view === 'orders') setReturnTo('');
     select(row?.id ?? '');
@@ -127,6 +134,13 @@ export default function CashPage() {
         path = 'pickups/' + pickup.id + '/release';
         body = {
           site_id: pickup.site_id,
+          ...(guest
+            ? {
+                guest_code: value('guestCode')
+                  .replace(/[۰-۹]/g, (d) => String(d.charCodeAt(0) - 1776))
+                  .replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 1632)),
+              }
+            : {}),
           national_id: value('national')
             .replace(/[۰-۹]/g, (d) => String(d.charCodeAt(0) - 1776))
             .replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 1632)),
@@ -141,6 +155,7 @@ export default function CashPage() {
                 site_id: target,
                 payment_reference: value('payment'),
                 identity_checked: data.has('identity'),
+                card_checked: data.has('card'),
                 payment_checked: data.has('paid'),
               }
             : { action };
@@ -422,12 +437,43 @@ export default function CashPage() {
                 <Link className="btn" target="_blank" rel="noopener" to={'/customers?id=' + order.buyer}>
                   {c('buyer')} ↗
                 </Link>
-                {order.receiver !== order.buyer && (
+                {order.receiver && order.receiver !== order.buyer && (
                   <Link className="btn" target="_blank" rel="noopener" to={'/customers?id=' + order.receiver}>
                     {c('receiver')} ↗
                   </Link>
                 )}
               </div>
+              {guest && order.phone_suffix && (
+                <div>
+                  <strong>
+                    {c('guest')} · <bdi dir="ltr">•••• {order.phone_suffix}</bdi>
+                  </strong>
+                  <div>
+                    <button type="button" className="btn" onClick={() => setCard(card ? '' : order.id)}>
+                      {c(card ? 'hideCard' : 'showCard')}
+                    </button>
+                  </div>
+                  {card === order.id && (
+                    <img
+                      style={{
+                        display: 'block',
+                        maxWidth: '100%',
+                        maxHeight: 360,
+                        objectFit: 'contain',
+                        marginBlock: 12,
+                      }}
+                      src={apiUrl('/cash/orders/' + order.id + '/card')}
+                      alt={c('showCard')}
+                      onLoad={() => setViewed(order.id)}
+                      onError={() => {
+                        setViewed('');
+                        setCard('');
+                        setError(c('cardFailed'));
+                      }}
+                    />
+                  )}
+                </div>
+              )}
               <div>
                 {c('order')}
                 <small>{order.id}</small>
@@ -500,10 +546,14 @@ export default function CashPage() {
                   {c('payment')}
                   <input name="payment" maxLength={250} required />
                 </label>
+                {guest && check('card', 'cardChecked')}
                 {check('identity')}
                 {check('paid')}
                 <div className="customer-actions">
-                  <button className="btn primary" disabled={busy || !!short}>
+                  <button
+                    className="btn primary"
+                    disabled={busy || !!short || (guest && viewed !== order.id)}
+                  >
                     {c('approve')}
                   </button>
                   <button className="btn" type="button" disabled={busy} onClick={() => void submit('reject')}>
@@ -516,9 +566,11 @@ export default function CashPage() {
           {order.status === 'approved' && pickup && (
             <Panel title={c('release')}>
               <form className="customer-form" autoComplete="off" onSubmit={(e) => void submit('release', e)}>
-                <span>{c('codes')}</span>
+                <span>{c(guest ? 'guestHelp' : 'codes')}</span>
                 {verification('buyer', pickup.buyer_verified)}
-                {order.receiver !== order.buyer && verification('receiver', pickup.receiver_verified)}
+                {order.receiver &&
+                  order.receiver !== order.buyer &&
+                  verification('receiver', pickup.receiver_verified)}
                 {sameAdmin ? (
                   <strong>{c('second')}</strong>
                 ) : (
@@ -528,7 +580,18 @@ export default function CashPage() {
                       <input name="national" required inputMode="numeric" dir="ltr" />
                     </label>
                     {check('identity', 'document')}
-                    <button className="btn primary" disabled={busy || !ready}>
+                    {guest && (
+                      <GuestCode
+                        key={pickup.id}
+                        pickup={pickup.id}
+                        enabled={!busy && ready && viewed === order.id}
+                        suffix={order.phone_suffix}
+                      />
+                    )}
+                    <button
+                      className="btn primary"
+                      disabled={busy || !ready || (guest && viewed !== order.id)}
+                    >
                       {c('release')}
                     </button>
                   </>
@@ -542,5 +605,63 @@ export default function CashPage() {
         </div>
       )}
     </div>
+  );
+}
+
+function GuestCode({ pickup, enabled, suffix }: { pickup: string; enabled: boolean; suffix?: string }) {
+  const { t } = useI18n();
+  const [waiting, setWaiting] = useState(0);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
+  const [sent, setSent] = useState(false);
+  useEffect(() => {
+    if (!waiting) return;
+    const timer = setTimeout(() => setWaiting(waiting - 1), 1000);
+    return () => clearTimeout(timer);
+  }, [waiting]);
+  async function send() {
+    setBusy(true);
+    setError('');
+    try {
+      const result = await request<{ resend_in: number }>('/cash/pickups/' + pickup + '/guest-code', {
+        method: 'POST',
+        headers: { 'x-marketbot-intent': 'cash' },
+        body: {},
+      });
+      setWaiting(result.resend_in);
+      setSent(true);
+    } catch (e) {
+      setError((e as Error).message);
+    } finally {
+      setBusy(false);
+    }
+  }
+  return (
+    <>
+      <button
+        type="button"
+        className="btn"
+        disabled={!enabled || busy || waiting > 0}
+        onClick={() => void send()}
+      >
+        {t('cash.sendGuest')} · <bdi dir="ltr">•••• {suffix}</bdi> {waiting > 0 && ' (' + waiting + 's)'}
+      </button>
+      {sent && <small role="status">{t('cash.sentGuest')}</small>}
+      {error && <Notice tone="red">{error}</Notice>}
+      <label>
+        {t('cash.guestCode')}
+        <input
+          type="password"
+          dir="ltr"
+          name="guestCode"
+          autoComplete="off"
+          required
+          inputMode="numeric"
+          pattern="[0-9۰-۹٠-٩]{6}"
+          maxLength={6}
+          placeholder="••••••"
+        />
+      </label>
+    </>
   );
 }

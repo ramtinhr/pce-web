@@ -47,7 +47,7 @@ export const NAV: NavGroup[] = [
     {
         label: 'nav.group.diagnostics',
         icon: diagnostics,
-        items: [item('/incidents', 'nav.incidents'), item('/order-audit', 'nav.orderAudit'), item('/request-logs', 'nav.requestLogs')],
+        items: [item('/jobs', 'jobs.title'), item('/incidents', 'nav.incidents'), item('/order-audit', 'nav.orderAudit'), item('/request-logs', 'nav.requestLogs')],
     },
     {
         label: 'ops.customers',
@@ -100,6 +100,7 @@ export const PAGES: Record<string, PageMeta> = {
     '/providers': { title: 'page.providers.title', subtitle: 'page.providers.sub', docTitle: 'providers.docTitle', link: { href: '/dashboard', label: 'nav.overview' } },
     '/provider-edit': { title: 'page.providerEdit.title', subtitle: 'page.providerEdit.sub', docTitle: 'providerEdit.docTitle', link: { href: '/providers', label: 'nav.providers' }, nav: '/providers' },
     '/withdrawals': { title: 'withdrawals.title', subtitle: 'withdrawals.subtitle', docTitle: 'withdrawals.docTitle', status: 'status.loading' },
+    '/jobs': { title: 'jobs.title', subtitle: 'jobs.subtitle', docTitle: 'jobs.title' },
     '/cash': { title: 'ops.cash', subtitle: 'cash.subtitle', docTitle: 'ops.cash' },
     '/account-policy': { title: 'policy.title', subtitle: 'policy.subtitle', docTitle: 'policy.title' },
     '/kyc': { title: 'kyc.title', subtitle: 'kyc.subtitle', docTitle: 'kyc.title' },

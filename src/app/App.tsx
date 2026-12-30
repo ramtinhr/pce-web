@@ -28,6 +28,7 @@ const OrderAudit = lazy(() => import('../features/order-audit/OrderAuditPage'));
 const RequestLogs = lazy(() => import('../features/request-logs/RequestLogsPage'));
 const Providers = lazy(() => import('../features/providers/ProvidersPage'));
 const ProviderEdit = lazy(() => import('../features/providers/ProviderEditPage'));
+const Jobs = lazy(() => import('../features/jobs/JobsPage'));
 const Cash = lazy(() => import('../features/cash/CashPage'));
 const Withdrawals = lazy(() => import('../features/withdrawals/WithdrawalsPage'));
 const Policy = lazy(() => import('../features/customers/PolicyPage'));
@@ -70,6 +71,7 @@ export default function App() {
                             <Route path="auctions" element={<OperationsRecords resource="auctions" />} />
                             <Route path="p2p" element={<P2PReviews />} />
                             <Route path="withdrawals" element={<Withdrawals />} />
+                            <Route path="jobs" element={<Jobs />} />
                             <Route path="cash" element={<Cash />} />
                             <Route path="customers" element={<Customers />} />
                             <Route path="account-policy" element={<Policy />} />
