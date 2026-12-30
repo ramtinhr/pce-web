@@ -16,7 +16,7 @@ const warehouseRoles = ['warehouse_keeper', 'warehouse_admin'] as const;
 const field = (role: (typeof warehouseRoles)[number]) =>
   role === 'warehouse_keeper' ? 'keeper_site_ids' : 'manager_site_ids';
 
-export function AccessFields({ access, change }: { access: Access; change: (v: Access) => void }) {
+export function AccessFields({ access, change, self = false }: { self?: boolean; access: Access; change: (v: Access) => void }) {
   const { t } = useI18n();
   const { data, error } = useQuery({
     queryKey: ['warehouse-sites'],
@@ -56,6 +56,7 @@ export function AccessFields({ access, change }: { access: Access; change: (v: A
               <input
                 type="checkbox"
                 style={box}
+                disabled={self && role === 'admin'}
                 checked={selected}
                 onChange={(e) => toggle(role, e.target.checked)}
               />
@@ -64,7 +65,7 @@ export function AccessFields({ access, change }: { access: Access; change: (v: A
           );
         })}
       </div>
-      <small className="mt-sub">{t('wh.explain')}</small>
+      <small className="mt-sub">{t(self ? 'wh.selfHelp' : 'wh.explain')}</small>
       {active.length > 0 && (
         <fieldset
           style={{
@@ -125,7 +126,7 @@ export function AccessFields({ access, change }: { access: Access; change: (v: A
     </div>
   );
 }
-export function EditAccess({ row, close, done }: { row: AdminRow; close: () => void; done: () => void }) {
+export function EditAccess({ row, close, done, self }: { self: boolean; row: AdminRow; close: () => void; done: () => void }) {
   const { t } = useI18n();
   const [access, set] = useState<Access>({
     roles: row.roles,
@@ -138,16 +139,16 @@ export function EditAccess({ row, close, done }: { row: AdminRow; close: () => v
       await confirmDialog({
         title: t('wh.edit'),
         message: row.username + ' · ' + access.roles.map((role) => t('wh.' + role)).join(' · '),
-        confirmLabel: t('wh.save'),
+        confirmLabel: t(self ? 'wh.saveSelf' : 'wh.save'),
         tone: 'danger',
       })
     )
-      mutation.mutate({ id: row.id, access }, { onSuccess: done });
+      mutation.mutate({ id: row.id, access }, { onSuccess: () => self ? window.location.reload() : done() });
   }
   return (
     <Panel title={t('wh.edit') + ' · ' + row.username}>
       <div className="mt-form admins-form">
-        <AccessFields access={access} change={set} />
+        <AccessFields self={self} access={access} change={set} />
         {mutation.error && <Notice tone="red">{mutation.error.message}</Notice>}
         <div className="mt-row">
           <button
@@ -156,7 +157,7 @@ export function EditAccess({ row, close, done }: { row: AdminRow; close: () => v
             disabled={!validAccess(access) || mutation.isPending}
             onClick={() => void save()}
           >
-            {t('wh.save')}
+            {t(self ? 'wh.saveSelf' : 'wh.save')}
           </button>
           <button type="button" className="btn" onClick={close}>
             {t('common.cancel')}

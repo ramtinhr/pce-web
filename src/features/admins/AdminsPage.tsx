@@ -46,7 +46,7 @@ export default function AdminsPage() {
                              onReset={(row) => { setEdit(null);setResetFor(row); setNotice(null); }} />
             </Panel>
 
-            {edit&&<EditAccess key={edit.id} row={edit} close={()=>setEdit(null)} done={()=>{setEdit(null);done(msg('wh.changed'))}}/>}
+            {edit&&<EditAccess self={edit.id === me?.id} key={edit.id} row={edit} close={()=>setEdit(null)} done={()=>{setEdit(null);done(msg('wh.changed'))}}/>}
             {resetFor && (
                 <ResetPasswordForm key={resetFor.id} row={resetFor} onCancel={() => setResetFor(null)}
                                    onDone={(message) => { setResetFor(null); done(message); }} />

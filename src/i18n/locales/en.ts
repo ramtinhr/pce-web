@@ -117,6 +117,8 @@ const locale: LocaleDef = {
         'wh.changed': "Access updated. Existing sessions have ended.",
         'wh.explain': "Roles can be combined. Keepers submit receipts at assigned sites. Managers review them. Administrators manage all sites and accounts. Nobody can approve their own receipt.",
         'wh.choose': "Select at least one role and a site for each warehouse role.",
+        'wh.saveSelf': 'Save and sign me out',
+        'wh.selfHelp': 'Your Administrator role stays enabled. Select your warehouse roles and locations, then sign in again. Someone else must approve your receipts.',
         'wh.save': "Save access and sign user out",
         'wh.receipts': "Warehouse receipts",
         'wh.issue': "New receipt",

@@ -48,11 +48,13 @@ export function AdminsTable({ rows, selfId, onAccess, onReset, onRemove }: {
             header: t('admins.col.actions'),
             className: 'mt-actions',
             // Nobody resets or removes themselves here: that is what "Your password" is for.
-            cell: (row) => row.id !== selfId && <>
+            cell: (row) => <>
                 <button className="btn mt-small" type="button" onClick={() => onAccess(row)}>{t('wh.edit')}</button>{' '}
+                {row.id !== selfId && <>
                 <button className="btn mt-small" type="button" onClick={() => onReset(row)}>{t('admins.resetPassword')}</button>
                 {' '}
                 <button className="btn mt-small mt-danger" type="button" onClick={() => onRemove(row)}>{t('admins.remove')}</button>
+                </>}
             </>,
         },
     ];
